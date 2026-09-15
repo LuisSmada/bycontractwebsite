@@ -1,0 +1,111 @@
+.glass-nav-light {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  transition: all 0.3s ease;
+}
+.nav-scrolled {
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+}
+
+/* Grilles tech (très subtiles) */
+.bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at top, black 30%, transparent 70%);
+}
+
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Bouton Premium avec lueur interne */
+.btn-premium {
+  background: linear-gradient(90deg, #6d28d9, #8b5cf6, #6d28d9);
+  background-size: 200% auto;
+  color: white;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 8px 20px -6px rgba(124, 58, 237, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+.btn-premium:hover {
+  background-position: right center;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 12px 25px -8px rgba(124, 58, 237, 0.8);
+  transform: translateY(-2px);
+}
+
+/* Fenêtre macOS générique */
+.mac-window {
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+.mac-window.dark-mode {
+  background: #0f111a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+.mac-header {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  background: rgba(248, 250, 252, 0.9);
+  border-bottom: 1px solid #e2e8f0;
+}
+.mac-window.dark-mode .mac-header {
+  background: #151828;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.mac-dots {
+  display: flex;
+  gap: 6px;
+}
+.mac-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.mac-url {
+  margin: 0 auto;
+  padding: 4px 16px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  background: #f1f5f9;
+  color: #64748b;
+}
+.mac-window.dark-mode .mac-url {
+  background: #1f2233;
+  color: #94a3b8;
+}
+
+/* Cacher la scrollbar mais garder le scroll */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
