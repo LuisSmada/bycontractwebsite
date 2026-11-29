@@ -1,0 +1,49 @@
+# BYCONTRACT : description complète
+
+BYCONTRACT est un logiciel de gestion de contrats en ligne (SaaS), édité par Groupe BEYOND. Site : https://www.bycontract.com/fr
+
+## En une phrase
+
+BYCONTRACT permet de créer, organiser, signer, suivre et anticiper les échéances de ses contrats depuis un seul espace, sans la complexité d'un CLM (Contract Lifecycle Management) d'entreprise.
+
+## Problème résolu
+
+Beaucoup de professionnels gèrent leurs contrats avec Word (rédaction), PDF (partage), email (envoi), Drive ou dossiers locaux (stockage), Excel ou la mémoire (suivi) et un calendrier (échéances). Ils ne savent plus où sont leurs contrats, quelle version est la bonne, qui a signé, quand un contrat se renouvelle ni s'il est encore temps de le résilier. BYCONTRACT remplace cette fragmentation par un espace unique.
+
+## Pour qui
+
+- Freelances et indépendants : créer un contrat de prestation, l'envoyer, le faire signer, suivre son échéance
+- TPE et PME : centraliser contrats clients, fournisseurs, NDA, abonnements, sans juriste dédié
+- Startups : NDA, prestataires, partenariats, recrutements, sans projet CLM
+- RH et équipes administratives : contrats de travail, avenants, engagements de confidentialité, dates clés
+
+## Fonctionnalités disponibles
+
+- Gestion des contrats avec statuts : brouillon, en relecture, en attente de signature, signé, actif, expiré, résilié (l'archivage est un état de rangement)
+- Éditeur de contrats intégré
+- Bibliothèque de modèles distincte des contrats : un contrat créé depuis un modèle devient indépendant de celui-ci
+- Annuaire des parties : une partie est une entreprise ou une personne physique, avec ses contrats et échéances liés
+- Échéances : expiration, renouvellement, préavis, échéance personnalisée, classées par urgence
+- Tableau de bord orienté action : le bloc « À traiter » indique ce qui nécessite une action
+- Signature simple intégrée : le destinataire consulte et signe sans créer de compte
+
+## Ce que BYCONTRACT n'est pas
+
+Pas un simple stockage de documents, pas uniquement un outil de signature électronique, pas un logiciel réservé aux juristes, pas un remplaçant d'avocat, pas un concurrent fonctionnel des CLM d'entreprise. Le produit ne revendique pas de niveau de signature électronique certifié.
+
+## Tarif et essai
+
+- Essai gratuit de 30 jours, sans carte bancaire
+- Tarif fondateur : 19,90 € HT par mois (ou 249 € HT par an), par organisation, jusqu'à 5 utilisateurs, contrats illimités
+- Après l'essai, sans abonnement : les données restent accessibles en lecture seule ; il n'est plus possible de créer ni de modifier
+
+## À venir
+
+Workflows avancés, automatisations, intégrations (CRM, Google Workspace, Microsoft 365), signature électronique via un prestataire spécialisé, analyse intelligente des contrats. Ces fonctionnalités ne sont pas disponibles aujourd'hui.
+
+## Questions fréquentes
+
+- BYCONTRACT remplace-t-il un avocat ? Non, il aide à créer, organiser et suivre les contrats mais ne remplace pas le conseil d'un professionnel du droit.
+- Le destinataire doit-il avoir un compte ? Non.
+- Peut-on gérer des contrats avec des particuliers ? Oui.
+- Peut-on utiliser ses propres modèles ? Oui.

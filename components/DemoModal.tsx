@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, User, Mail, Phone, ArrowRight, CheckCircle } from "lucide-react";
 
@@ -19,6 +19,14 @@ export const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
     "idle" | "loading" | "success" | "error"
   >("idle");
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, onClose]);
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("loading");
@@ -62,20 +70,20 @@ export const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
           {/* Conteneur pour centrer le Modal */}
           <div className="fixed inset-0 flex items-center justify-center z-101 p-4 sm:p-6 pointer-events-none">
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="demo-modal-title"
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
               className="relative w-full max-w-lg bg-white rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] border border-slate-100 overflow-hidden pointer-events-auto"
             >
-              {/* Effets de lumière internes au Modal */}
-              <div className="absolute top-0 left-0 w-full h-32 bg-linear-to-b from-purple-50/50 to-transparent pointer-events-none" />
-              <div className="absolute -top-24 -right-24 w-48 h-48 bg-fuchsia-400/10 blur-[50px] rounded-full pointer-events-none" />
-              <div className="absolute top-10 -left-10 w-32 h-32 bg-purple-500/10 blur-2xl rounded-full pointer-events-none" />
-
               {/* Bouton Fermer */}
               <button
+                type="button"
                 onClick={onClose}
+                aria-label="Fermer"
                 className="absolute top-5 right-5 p-2.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full transition-colors cursor-pointer z-50"
               >
                 <X className="w-5 h-5" />
@@ -114,7 +122,10 @@ export const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
                   <form onSubmit={handleSubmit} className="space-y-5">
                     {/* En-tête du formulaire */}
                     <div className="mb-8">
-                      <h2 className="text-3xl font-extrabold text-slate-900 mb-2 tracking-tight mt-5">
+                      <h2
+                        id="demo-modal-title"
+                        className="text-3xl font-extrabold text-slate-900 mb-2 tracking-tight mt-5"
+                      >
                         Voir BYCONTRACT en action
                       </h2>
                       <p className="text-slate-500 font-medium">
@@ -127,21 +138,23 @@ export const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
                     <div className="space-y-4">
                       {/* Nom */}
                       <div className="space-y-1.5">
-                        <label className="text-sm font-bold text-slate-700 ml-1">
+                        <label htmlFor="demo-name" className="text-sm font-bold text-slate-700 ml-1">
                           Nom complet
                         </label>
                         <div className="relative group">
                           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                            <User className="h-5 w-5 text-slate-400 group-focus-within:text-purple-500 transition-colors" />
+                            <User className="h-5 w-5 text-slate-400 group-focus-within:text-brand-500 transition-colors" />
                           </div>
                           <input
+                            id="demo-name"
                             type="text"
+                            autoComplete="name"
                             required
                             value={formData.name}
                             onChange={(e) =>
                               setFormData({ ...formData, name: e.target.value })
                             }
-                            className="block w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-medium placeholder:text-slate-400 placeholder:font-normal focus:bg-white focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all outline-none"
+                            className="block w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-medium placeholder:text-slate-400 placeholder:font-normal focus:bg-white focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 transition-all outline-none"
                             placeholder="Jean Dupont"
                           />
                         </div>
@@ -149,15 +162,17 @@ export const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
 
                       {/* Email */}
                       <div className="space-y-1.5">
-                        <label className="text-sm font-bold text-slate-700 ml-1">
+                        <label htmlFor="demo-email" className="text-sm font-bold text-slate-700 ml-1">
                           Email professionnel
                         </label>
                         <div className="relative group">
                           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                            <Mail className="h-5 w-5 text-slate-400 group-focus-within:text-purple-500 transition-colors" />
+                            <Mail className="h-5 w-5 text-slate-400 group-focus-within:text-brand-500 transition-colors" />
                           </div>
                           <input
+                            id="demo-email"
                             type="email"
+                            autoComplete="email"
                             required
                             value={formData.email}
                             onChange={(e) =>
@@ -166,7 +181,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
                                 email: e.target.value,
                               })
                             }
-                            className="block w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-medium placeholder:text-slate-400 placeholder:font-normal focus:bg-white focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all outline-none"
+                            className="block w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-medium placeholder:text-slate-400 placeholder:font-normal focus:bg-white focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 transition-all outline-none"
                             placeholder="jean@entreprise.com"
                           />
                         </div>
@@ -174,15 +189,17 @@ export const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
 
                       {/* Téléphone */}
                       <div className="space-y-1.5">
-                        <label className="text-sm font-bold text-slate-700 ml-1">
+                        <label htmlFor="demo-phone" className="text-sm font-bold text-slate-700 ml-1">
                           Numéro de téléphone
                         </label>
                         <div className="relative group">
                           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                            <Phone className="h-5 w-5 text-slate-400 group-focus-within:text-purple-500 transition-colors" />
+                            <Phone className="h-5 w-5 text-slate-400 group-focus-within:text-brand-500 transition-colors" />
                           </div>
                           <input
+                            id="demo-phone"
                             type="tel"
+                            autoComplete="tel"
                             required
                             value={formData.phone}
                             onChange={(e) =>
@@ -191,7 +208,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
                                 phone: e.target.value,
                               })
                             }
-                            className="block w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-medium placeholder:text-slate-400 placeholder:font-normal focus:bg-white focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all outline-none"
+                            className="block w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-medium placeholder:text-slate-400 placeholder:font-normal focus:bg-white focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 transition-all outline-none"
                             placeholder="06 12 34 56 78"
                           />
                         </div>
@@ -209,7 +226,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
                     <button
                       type="submit"
                       disabled={status === "loading"}
-                      className="w-full mt-8 bg-linear-to-r cursor-pointer from-purple-600 to-indigo-600 text-white font-bold py-4 px-4 rounded-xl shadow-[0_8px_20px_-6px_rgba(124,58,237,0.5)] hover:shadow-[0_12px_25px_-8px_rgba(124,58,237,0.6)] transition-all flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed transform hover:-translate-y-0.5 disabled:hover:translate-y-0"
+                      className="w-full mt-8 bg-brand-500 hover:bg-brand-600 cursor-pointer text-white font-bold py-4 px-4 rounded-xl shadow-[0_8px_20px_-6px_rgba(124,58,237,0.5)] hover:shadow-[0_12px_25px_-8px_rgba(124,58,237,0.6)] transition-all flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed transform hover:-translate-y-0.5 disabled:hover:translate-y-0"
                     >
                       {status === "loading" ? (
                         <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />

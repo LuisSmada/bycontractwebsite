@@ -1,34 +1,41 @@
 "use client";
 
 import { DemoModal } from "@/components/DemoModal";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
+import { TrustStrip } from "@/components/TrustStrip";
+import { MotionConfig } from "motion/react";
+import { useState } from "react";
+import { AudienceSection } from "./audience/AudienceSection";
+import { FinalCta } from "./cta/FinalCta";
+import { DeadlinesSection } from "./deadlines/DeadlinesSection";
 import { FaqSection } from "./faq/FaqSection";
-import { FeaturesSection } from "./features/FeaturesSection";
 import { HeroSection } from "./hero/HeroSection";
 import { PricingSection } from "./pricing/PricingSection";
-import { ProcessSection } from "./process/ProcessSection";
-import { ProductSection } from "./product/ProductSection";
-import { useState } from "react";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
+import { ShowcaseSection } from "./showcase/ShowcaseSection";
+import { StorySection } from "./story/StorySection";
 
 export default function HomePage() {
   const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
   return (
-    <>
-      <Navbar setIsDemoModalOpen={setIsDemoModalOpen} />
+    <MotionConfig reducedMotion="user">
+      <Navbar />
       <main>
-        <HeroSection setIsDemoModalOpen={setIsDemoModalOpen} />
-        <ProductSection />
-        <ProcessSection />
-        <FeaturesSection />
+        <HeroSection />
+        <TrustStrip />
+        <StorySection />
+        <ShowcaseSection />
+        <DeadlinesSection />
+        <AudienceSection />
         <PricingSection />
-        <FaqSection setIsDemoModalOpen={setIsDemoModalOpen} />
-        <DemoModal
-          isOpen={isDemoModalOpen}
-          onClose={() => setIsDemoModalOpen(false)}
-        />
+        <FaqSection />
+        <FinalCta onOpenDemo={() => setIsDemoModalOpen(true)} />
       </main>
       <Footer />
-    </>
+      <DemoModal
+        isOpen={isDemoModalOpen}
+        onClose={() => setIsDemoModalOpen(false)}
+      />
+    </MotionConfig>
   );
 }

@@ -1,7 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import "./customcss.css";
+import {
+  OG_IMAGE,
+  PAGE_PATH,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/seo";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -9,43 +17,62 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#7440ef",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  title: "BYCONTRACT | La plateforme moderne de gestion contractuelle",
-  description:
-    "Créez, centralisez, faites signer et suivez vos contrats simplement, sans la complexité d’un CLM traditionnel. L'outil pensé pour les PME, Startups et Freelances.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
   keywords: [
+    "logiciel de gestion de contrats",
     "gestion contractuelle",
-    "CLM",
-    "contrats",
-    "signature électronique",
-    "startup",
-    "PME",
-    "freelance",
+    "gestion des échéances de contrats",
+    "contrats freelance",
+    "contrats PME",
+    "signature de contrat en ligne",
+    "modèles de contrats",
+    "alternative CLM simple",
   ],
-  authors: [{ name: "BYCONTRACT" }],
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: "Groupe BEYOND",
+  publisher: "Groupe BEYOND",
+  category: "business",
+  alternates: {
+    canonical: PAGE_PATH,
+    languages: { "fr-FR": PAGE_PATH, "x-default": PAGE_PATH },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "BYCONTRACT | Gérer vos contrats n'a jamais été aussi simple",
+    title: "BYCONTRACT | Vos contrats, enfin sous contrôle",
     description:
-      "De la création à l’échéance, centralisez et suivez tous vos contrats dans un espace unique.",
-    url: "https://www.bycontract.com", // À remplacer par ton vrai domaine
-    siteName: "BYCONTRACT",
-    images: [
-      {
-        url: "/images/dashboardImage.png", // Idéalement, crée une belle image 1200x630px dans ton dossier public/
-        width: 1366,
-        height: 768,
-        alt: "Aperçu de la plateforme BYCONTRACT",
-      },
-    ],
+      "Créez, signez, suivez vos contrats et anticipez les échéances. 30 jours gratuits, sans carte bancaire.",
+    url: PAGE_PATH,
+    siteName: SITE_NAME,
+    images: [OG_IMAGE],
     locale: "fr_FR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "BYCONTRACT | La plateforme moderne de gestion contractuelle",
+    title: "BYCONTRACT | Vos contrats, enfin sous contrôle",
     description:
-      "De la création à l’échéance, gérez tous vos contrats au même endroit.",
-    images: ["/images/dashboardImage.png"],
+      "De la création à l’échéance, gardez le contrôle sur tous vos contrats. 30 jours gratuits.",
+    images: [OG_IMAGE.url],
   },
 };
 

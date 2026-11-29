@@ -1,0 +1,29 @@
+# BYCONTRACT
+
+> BYCONTRACT est un logiciel de gestion de contrats en ligne (SaaS) pour les freelances, indépendants, startups, TPE, PME et équipes RH ou administratives. Il permet de créer, faire signer, suivre les contrats et anticiper leurs échéances depuis un seul espace, sans la complexité d'un CLM d'entreprise. Essai gratuit de 30 jours, sans carte bancaire.
+
+BYCONTRACT n'est ni un simple stockage de PDF, ni uniquement un outil de signature, ni un logiciel juridique : il ne remplace pas un avocat. Éditeur : Groupe BEYOND. Langue : français.
+
+## Pages
+
+- [Présentation du produit](https://www.bycontract.com/fr): proposition de valeur, fonctionnalités, tarif, FAQ
+- [Version détaillée pour les IA](https://www.bycontract.com/llms-full.txt): description complète du produit
+
+## Ce que fait BYCONTRACT
+
+- Créer des contrats dans un éditeur intégré, à partir d'un document vierge ou d'un modèle
+- Gérer une bibliothèque de modèles (NDA, prestation, RH, avenant, fournisseur)
+- Tenir un annuaire de parties (entreprises ou personnes physiques) et retrouver leurs contrats
+- Faire signer un contrat : le destinataire n'a pas besoin de compte
+- Suivre le statut de chaque contrat (brouillon, en relecture, en attente de signature, signé, actif, expiré, résilié, archivé)
+- Anticiper expirations, renouvellements et préavis, avec un tableau de bord orienté action (« À traiter »)
+
+## Tarif
+
+- 30 jours d'essai gratuit, sans carte bancaire
+- 19,90 € HT par mois (ou 249 € HT par an), par organisation, jusqu'à 5 utilisateurs, contrats illimités (tarif fondateur)
+- Après l'essai sans abonnement : compte en lecture seule (consultation possible, plus de création ni de modification)
+
+## À propos de la disponibilité
+
+Disponible aujourd'hui : gestion des contrats, éditeur, modèles, annuaire, échéances, tableau de bord, signature simple intégrée. À venir : workflows avancés, automatisations, intégrations, signature via un prestataire spécialisé, analyse intelligente des contrats.
