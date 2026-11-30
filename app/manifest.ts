@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
 
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const dict = await getDictionary("fr");
   return {
     name: "BYCONTRACT",
     short_name: "BYCONTRACT",
-    description:
-      "Logiciel de gestion de contrats pour freelances, startups et PME.",
-    start_url: "/fr",
+    description: dict.meta.manifestDescription,
+    start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
     theme_color: "#7440ef",

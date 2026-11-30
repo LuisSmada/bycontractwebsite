@@ -1,0 +1,49 @@
+# BYCONTRACT: full description
+
+BYCONTRACT is online contract management software (SaaS) published by Groupe BEYOND. Website: https://www.bycontract.com/en
+
+## In one sentence
+
+BYCONTRACT lets you create, organize, sign and track your contracts and anticipate their deadlines from a single workspace, without the complexity of an enterprise CLM (Contract Lifecycle Management) tool.
+
+## Problem solved
+
+Many professionals manage contracts with Word (drafting), PDF (sharing), email (sending), Drive or local folders (storage), Excel or memory (tracking) and a calendar (deadlines). They lose track of where contracts are, which version is the right one, who has signed, when a contract renews, and whether there is still time to cancel it. BYCONTRACT replaces this fragmentation with one workspace.
+
+## Who it is for
+
+- Freelancers and self-employed professionals: create a services contract, send it, get it signed, track its end date
+- Small and medium businesses: centralize client and supplier contracts, NDAs and subscriptions, without a dedicated lawyer
+- Startups: NDAs, contractors, partnerships and hiring, without a CLM project
+- HR and administrative teams: employment contracts, amendments, confidentiality agreements and key dates
+
+## Features available today
+
+- Contract management with statuses: draft, in review, awaiting signature, signed, active, expired, terminated (archiving is a filing state)
+- Built-in contract editor
+- Template library, separate from contracts: a contract created from a template becomes independent from it
+- Party directory: a party is a company or an individual, with linked contracts and deadlines
+- Deadlines: expiry, renewal, notice period, custom deadline, ranked by urgency
+- Action-first dashboard: the "To do" block shows what needs attention
+- Simple built-in signing: the recipient reviews and signs without creating an account
+
+## What BYCONTRACT is not
+
+Not a simple document store, not only an e-signature tool, not software reserved for lawyers, not a replacement for a lawyer, and not a feature-for-feature competitor to enterprise CLMs. The product does not claim any certified level of electronic signature.
+
+## Pricing and trial
+
+- 30-day free trial, no credit card required
+- Founder pricing: €19.90 excl. VAT per month (or €249 excl. VAT per year) per organization, up to 5 users, unlimited contracts
+- After the trial without a subscription: data stays accessible in read-only mode; creating or editing is no longer possible
+
+## Coming later
+
+Advanced workflows, automations, integrations (CRM, Google Workspace, Microsoft 365), e-signature through a specialized provider, intelligent contract analysis. These are not available today.
+
+## FAQ
+
+- Does BYCONTRACT replace a lawyer? No, it helps create, organize and track contracts but does not replace legal advice.
+- Does the recipient need an account? No.
+- Can I manage contracts with individuals? Yes.
+- Can I use my own templates? Yes.

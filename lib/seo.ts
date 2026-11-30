@@ -1,26 +1,105 @@
+import { LOCALES, LOCALE_META, type Locale } from "@/lib/i18n/config";
+import type { Dictionary } from "@/lib/i18n/get-dictionary";
+
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bycontract.com"
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "BYCONTRACT";
-export const PAGE_PATH = "/fr";
-export const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
-
-export const SITE_TITLE =
-  "Gestion de contrats pour PME et freelances | BYCONTRACT";
-
-export const SITE_DESCRIPTION =
-  "BYCONTRACT est un logiciel de gestion de contrats pour freelances, startups et PME : créez, faites signer, suivez vos contrats et anticipez les échéances. 30 jours gratuits, sans carte bancaire.";
-
-export const OG_IMAGE = {
-  url: "/images/dashboardImage.png",
-  width: 1366,
-  height: 768,
-  alt: "Tableau de bord BYCONTRACT : contrats, signatures en attente et échéances",
-};
 
 export const PRICE = {
   monthly: "19.90",
   yearly: "249",
   currency: "EUR",
+};
+
+export const localePath = (locale: Locale) => `/${locale}`;
+export const pageUrl = (locale: Locale) => `${SITE_URL}${localePath(locale)}`;
+
+// Alternates hreflang : chaque langue pointe vers toutes les autres et vers x-default.
+export const languageAlternates = (): Record<string, string> => ({
+  ...Object.fromEntries(
+    LOCALES.map((l) => [LOCALE_META[l].hreflang, localePath(l)]),
+  ),
+  "x-default": localePath("fr"),
+});
+
+export const buildJsonLd = (locale: Locale, dict: Dictionary) => {
+  const url = pageUrl(locale);
+  const lang = LOCALE_META[locale].hreflang;
+  const organizationId = `${SITE_URL}/#organization`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": organizationId,
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: `${SITE_URL}/icon.png`,
+        parentOrganization: { "@type": "Organization", name: "Groupe BEYOND" },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: SITE_NAME,
+        inLanguage: LOCALES.map((l) => LOCALE_META[l].hreflang),
+        publisher: { "@id": organizationId },
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: dict.meta.title,
+        description: dict.meta.description,
+        inLanguage: lang,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${url}#software` },
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${url}#software`,
+        name: SITE_NAME,
+        description: dict.meta.description,
+        url,
+        applicationCategory: "BusinessApplication",
+        applicationSubCategory: dict.jsonld.subCategory,
+        operatingSystem: "Web",
+        inLanguage: lang,
+        audience: {
+          "@type": "BusinessAudience",
+          audienceType: dict.jsonld.audienceType,
+        },
+        featureList: dict.jsonld.featureList,
+        publisher: { "@id": organizationId },
+        offers: {
+          "@type": "Offer",
+          price: PRICE.monthly,
+          priceCurrency: PRICE.currency,
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: PRICE.monthly,
+            priceCurrency: PRICE.currency,
+            billingDuration: "P1M",
+            valueAddedTaxIncluded: false,
+          },
+          availability: "https://schema.org/InStock",
+          url: `${url}#tarifs`,
+          description: dict.jsonld.offerDescription,
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        inLanguage: lang,
+        mainEntity: dict.faq.items.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
+      },
+    ],
+  };
 };

@@ -1,7 +1,8 @@
 import { ActionInbox } from "@/components/ActionInbox";
 import { FadeUpWrapper } from "@/components/FadeUpWrapper";
 import { MacWindow } from "@/components/MacWindow";
-import { StatusBadge } from "@/components/StatusBadge";
+import { StatusBadge, StatusTone } from "@/components/StatusBadge";
+import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { Building2, Check, User } from "lucide-react";
 import { ReactNode } from "react";
 
@@ -24,7 +25,9 @@ const ShowcaseRow = ({
   reverse = false,
   tinted = false,
 }: ShowcaseRowProps) => (
-  <div className={`py-16 md:py-20 ${tinted ? "bg-section-soft border-y border-slate-200" : "bg-white"}`}>
+  <div
+    className={`py-16 md:py-20 ${tinted ? "bg-section-soft border-y border-slate-200" : "bg-white"}`}
+  >
     <div
       className={`mx-auto flex max-w-7xl flex-col items-center gap-14 px-4 sm:px-6 lg:flex-row lg:gap-20 lg:px-8 ${reverse ? "lg:flex-row-reverse" : ""}`}
     >
@@ -57,11 +60,13 @@ const ShowcaseRow = ({
   </div>
 );
 
-const PartyCard = () => (
+const CONTRACT_TONES: StatusTone[] = ["done", "done", "pending"];
+
+const PartyCard = ({ dict }: { dict: Dictionary["party"] }) => (
   <div
     className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_24px_60px_-24px_rgba(15,23,42,0.25)]"
     role="img"
-    aria-label="Exemple de fiche partie : ACME SAS, entreprise, avec ses contrats et ses échéances"
+    aria-label={dict.ariaLabel}
   >
     <div aria-hidden="true">
       <div className="flex items-center gap-4 border-b border-slate-100 pb-5">
@@ -69,112 +74,91 @@ const PartyCard = () => (
           <Building2 className="h-6 w-6" />
         </span>
         <div>
-          <p className="text-lg font-extrabold text-slate-900">ACME SAS</p>
-          <p className="text-sm text-slate-500">Entreprise · Client</p>
+          <p className="text-lg font-extrabold text-slate-900">{dict.name}</p>
+          <p className="text-sm text-slate-500">{dict.meta}</p>
         </div>
       </div>
 
       <p className="mt-5 text-xs font-bold uppercase tracking-wider text-slate-500">
-        Contrats associés
+        {dict.contractsLabel}
       </p>
       <ul className="mt-3 space-y-2">
-        {[
-          ["Contrat de prestation", "Actif", "done"],
-          ["Avenant n°1", "Signé", "done"],
-          ["NDA", "En attente", "pending"],
-        ].map(([name, status, tone]) => (
+        {dict.contracts.map(({ name, status }, idx) => (
           <li
             key={name}
             className="flex items-center justify-between rounded-xl border border-slate-100 px-4 py-3"
           >
             <span className="font-semibold text-slate-800">{name}</span>
-            <StatusBadge tone={tone as "done" | "pending"}>{status}</StatusBadge>
+            <StatusBadge tone={CONTRACT_TONES[idx]}>{status}</StatusBadge>
           </li>
         ))}
       </ul>
 
       <p className="mt-5 text-xs font-bold uppercase tracking-wider text-slate-500">
-        Échéances liées
+        {dict.deadlinesLabel}
       </p>
       <div className="mt-3 flex items-center justify-between rounded-xl border border-red-100 bg-red-50/60 px-4 py-3">
-        <span className="font-semibold text-slate-800">
-          Préavis de résiliation
-        </span>
-        <StatusBadge tone="urgent">Dans 8 jours</StatusBadge>
+        <span className="font-semibold text-slate-800">{dict.deadline}</span>
+        <StatusBadge tone="urgent">{dict.deadlineBadge}</StatusBadge>
       </div>
 
       <div className="mt-5 flex items-center gap-3 border-t border-slate-100 pt-5 text-sm text-slate-500">
-        <User className="h-4 w-4" />
-        Une partie peut aussi être une personne : Jean Dupont, un freelance, un salarié.
+        <User className="h-4 w-4 shrink-0" />
+        {dict.note}
       </div>
     </div>
   </div>
 );
 
-export const ShowcaseSection = () => (
-  <section id="fonctionnalites" className="scroll-mt-24">
-    <ShowcaseRow
-      eyebrow="Votre tableau de bord"
-      title="Ouvrez BYCONTRACT. Sachez quoi faire."
-      text="Pas de graphiques à interpréter. Un seul bloc, À traiter, qui vous montre ce qui mérite votre attention aujourd’hui."
-      points={[
-        "Les préavis et expirations les plus proches en premier",
-        "Les signatures en attente, avec le bon bouton pour relancer",
-        "Les brouillons à terminer",
-      ]}
-      visual={<ActionInbox />}
-    />
+interface IShowcaseSection {
+  dict: Dictionary["showcase"];
+  inbox: Dictionary["inbox"];
+  party: Dictionary["party"];
+  images: Dictionary["images"];
+}
 
-    <ShowcaseRow
-      tinted
-      reverse
-      eyebrow="Vos contrats"
-      title="Chaque contrat, son statut, sa prochaine date."
-      text="Retrouvez tous vos contrats dans un seul tableau. Filtrez par statut et sachez en un coup d’œil ce qui est signé, actif ou en attente."
-      points={[
-        "Du brouillon à l’archivage, un statut clair à chaque étape",
-        "La bonne version, toujours au même endroit",
-        "Téléchargez le document quand vous en avez besoin",
-      ]}
-      visual={
-        <MacWindow
-          src="/images/contractPageImage.png"
-          alt="Liste des contrats dans BYCONTRACT"
-          url="app.bycontract.com/contrats"
-        />
-      }
-    />
+export const ShowcaseSection = ({
+  dict,
+  inbox,
+  party,
+  images,
+}: IShowcaseSection) => {
+  const [dashboard, contracts, editor, parties] = dict.rows;
 
-    <ShowcaseRow
-      eyebrow="Création et modèles"
-      title="Ne repartez plus de zéro à chaque contrat."
-      text="Arrêtez de repartir du dernier fichier Word trouvé dans un dossier. Rédigez dans l’éditeur intégré, à partir d’un document vierge ou de l’un de vos modèles."
-      points={[
-        "Une bibliothèque de modèles : NDA, prestation, RH, avenant, fournisseur",
-        "Un contrat créé depuis un modèle devient indépendant : le modèle reste intact",
-        "Parties, statut et dates visibles autour du document",
-      ]}
-      visual={
-        <MacWindow
-          src="/images/editContractImage.png"
-          alt="Éditeur de contrat BYCONTRACT"
-          url="app.bycontract.com/edition"
-        />
-      }
-    />
+  return (
+    <section id="fonctionnalites" className="scroll-mt-24">
+      <ShowcaseRow {...dashboard} visual={<ActionInbox dict={inbox} />} />
 
-    <ShowcaseRow
-      tinted
-      reverse
-      eyebrow="Parties"
-      title="Toute l’histoire d’une relation, au même endroit."
-      text="Retrouvez instantanément tous les contrats liés à un client, un fournisseur ou un collaborateur. Une partie peut être une entreprise ou une personne."
-      points={[
-        "Coordonnées, contacts et informations légales",
-        "Tous les contrats associés à la partie",
-        "Les échéances à venir de cette relation",
-      ]}
-      visual={<PartyCard />}
-    />
-  </section>
-);
+      <ShowcaseRow
+        {...contracts}
+        tinted
+        reverse
+        visual={
+          <MacWindow
+            src={images.contracts}
+            alt={dict.contractsAlt}
+            url="app.bycontract.com/contracts"
+          />
+        }
+      />
+
+      <ShowcaseRow
+        {...editor}
+        visual={
+          <MacWindow
+            src={images.editor}
+            alt={dict.editorAlt}
+            url="app.bycontract.com/editor"
+          />
+        }
+      />
+
+      <ShowcaseRow
+        {...parties}
+        tinted
+        reverse
+        visual={<PartyCard dict={party} />}
+      />
+    </section>
+  );
+};

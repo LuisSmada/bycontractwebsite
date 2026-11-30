@@ -1,110 +1,121 @@
-import { FAQ_DATA } from "@/lib/faq";
+import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import { notFound } from "next/navigation";
+import { ReactNode } from "react";
+import "../globals.css";
+import "../customcss.css";
+import { LOCALES, LOCALE_META, hasLocale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
 import {
-  PAGE_URL,
-  PRICE,
-  SITE_DESCRIPTION,
   SITE_NAME,
   SITE_URL,
+  buildJsonLd,
+  languageAlternates,
+  localePath,
 } from "@/lib/seo";
-import { ReactNode } from "react";
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta-sans",
+  display: "swap",
+});
 
 interface ILocaleLayoutProps {
   children: ReactNode;
   params: Promise<{ locale: string }>;
 }
 
-// Seule la locale française existe : toute autre valeur renvoie un 404.
+// Seules les langues déclarées existent : toute autre valeur renvoie un 404.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [{ locale: "fr" }];
+  return LOCALES.map((locale) => ({ locale }));
 }
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: SITE_NAME,
-      url: SITE_URL,
-      logo: `${SITE_URL}/icon.png`,
-      parentOrganization: { "@type": "Organization", name: "Groupe BEYOND" },
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: SITE_NAME,
-      inLanguage: "fr-FR",
-      publisher: { "@id": `${SITE_URL}/#organization` },
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${PAGE_URL}#software`,
-      name: SITE_NAME,
-      description: SITE_DESCRIPTION,
-      url: PAGE_URL,
-      applicationCategory: "BusinessApplication",
-      applicationSubCategory: "Contract management software",
-      operatingSystem: "Web",
-      inLanguage: "fr-FR",
-      audience: {
-        "@type": "BusinessAudience",
-        audienceType: "Freelances, indépendants, startups, TPE et PME",
-      },
-      featureList: [
-        "Éditeur de contrats intégré",
-        "Bibliothèque de modèles",
-        "Annuaire des parties (entreprises et personnes)",
-        "Signature simple sans compte pour le destinataire",
-        "Suivi du statut des contrats",
-        "Échéances : expiration, renouvellement, préavis",
-        "Tableau de bord orienté action",
-      ],
-      publisher: { "@id": `${SITE_URL}/#organization` },
-      offers: {
-        "@type": "Offer",
-        price: PRICE.monthly,
-        priceCurrency: PRICE.currency,
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: PRICE.monthly,
-          priceCurrency: PRICE.currency,
-          billingDuration: "P1M",
-          valueAddedTaxIncluded: false,
-        },
-        availability: "https://schema.org/InStock",
-        url: `${PAGE_URL}#tarifs`,
-        description:
-          "Essai gratuit de 30 jours sans carte bancaire, puis 19,90 € HT par mois par organisation.",
-      },
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${PAGE_URL}#faq`,
-      inLanguage: "fr-FR",
-      mainEntity: FAQ_DATA.map((f) => ({
-        "@type": "Question",
-        name: f.question,
-        acceptedAnswer: { "@type": "Answer", text: f.answer },
-      })),
-    },
-  ],
+export const viewport: Viewport = {
+  themeColor: "#7440ef",
+  width: "device-width",
+  initialScale: 1,
 };
+
+export async function generateMetadata({
+  params,
+}: ILocaleLayoutProps): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(locale)) return {};
+
+  const dict = await getDictionary(locale);
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: dict.meta.title, template: `%s | ${SITE_NAME}` },
+    description: dict.meta.description,
+    applicationName: SITE_NAME,
+    keywords: dict.meta.keywords,
+    authors: [{ name: SITE_NAME, url: SITE_URL }],
+    creator: "Groupe BEYOND",
+    publisher: "Groupe BEYOND",
+    category: "business",
+    alternates: {
+      canonical: localePath(locale),
+      languages: languageAlternates(),
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+    openGraph: {
+      title: dict.meta.ogTitle,
+      description: dict.meta.ogDescription,
+      url: localePath(locale),
+      siteName: SITE_NAME,
+      locale: LOCALE_META[locale].ogLocale,
+      alternateLocale: LOCALES.filter((l) => l !== locale).map(
+        (l) => LOCALE_META[l].ogLocale,
+      ),
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: dict.meta.ogTitle,
+      description: dict.meta.twitterDescription,
+    },
+  };
+}
 
 export default async function LocaleLayout({
   children,
+  params,
 }: Readonly<ILocaleLayoutProps>) {
+  const { locale } = await params;
+  if (!hasLocale(locale)) notFound();
+
+  const dict = await getDictionary(locale);
+
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
-      {children}
-    </>
+    <html
+      lang={LOCALE_META[locale].hreflang}
+      className={`${plusJakartaSans.variable} h-full antialiased scroll-smooth`}
+    >
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(buildJsonLd(locale, dict)).replace(
+              /</g,
+              "\\u003c",
+            ),
+          }}
+        />
+        {children}
+      </body>
+    </html>
   );
 }

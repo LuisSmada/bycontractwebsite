@@ -1,19 +1,27 @@
 "use client";
 
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import type { Locale } from "@/lib/i18n/config";
+import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { LOGIN_URL, SIGNUP_URL } from "@/lib/links";
 import { Menu, X } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-const NAV_LINKS = [
-  { href: "#comment-ca-marche", label: "Comment ça marche" },
-  { href: "#fonctionnalites", label: "Fonctionnalités" },
-  { href: "#tarifs", label: "Tarifs" },
-  { href: "#faq", label: "FAQ" },
-];
+interface INavbar {
+  locale: Locale;
+  dict: Dictionary["nav"];
+}
 
-export const Navbar = () => {
+const NAV_ANCHORS = [
+  { href: "#comment-ca-marche", key: "how" },
+  { href: "#fonctionnalites", key: "features" },
+  { href: "#tarifs", key: "pricing" },
+  { href: "#faq", key: "faq" },
+] as const;
+
+export const Navbar = ({ locale, dict }: INavbar) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -46,10 +54,10 @@ export const Navbar = () => {
         className={`fixed inset-x-0 z-50 px-4 transition-[top] duration-300 ${isScrolled ? "top-2" : "top-4"}`}
       >
         <nav
-          aria-label="Navigation principale"
+          aria-label={dict.ariaLabel}
           className={`mx-auto flex max-w-5xl items-center justify-between rounded-full border bg-white/85 px-5 backdrop-blur-lg transition-all duration-300 ${isScrolled ? "border-slate-200 py-2.5 shadow-[0_10px_40px_-12px_rgba(15,23,42,0.12)]" : "border-slate-200/70 py-3.5"}`}
         >
-          <a href="#top" aria-label="BYCONTRACT, retour en haut" className="shrink-0">
+          <a href="#top" aria-label={dict.logoLabel} className="shrink-0">
             <Image
               src="/svg/BYCONTRACT.svg"
               alt="BYCONTRACT"
@@ -60,27 +68,28 @@ export const Navbar = () => {
             />
           </a>
 
-          <ul className="hidden items-center gap-8 md:flex">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
+          <ul className="hidden items-center gap-7 lg:flex">
+            {NAV_ANCHORS.map(({ href, key }) => (
+              <li key={href}>
                 <a
-                  href={link.href}
+                  href={href}
                   className="text-sm font-semibold text-slate-600 transition-colors hover:text-brand-600"
                 >
-                  {link.label}
+                  {dict.links[key]}
                 </a>
               </li>
             ))}
           </ul>
 
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-2 lg:flex">
+            <LanguageSwitcher locale={locale} label={dict.languageLabel} />
             <a
               href={LOGIN_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="px-2 text-sm font-semibold text-slate-600 transition-colors hover:text-slate-900"
             >
-              Connexion
+              {dict.login}
             </a>
             <a
               href={SIGNUP_URL}
@@ -88,17 +97,17 @@ export const Navbar = () => {
               rel="noopener noreferrer"
               className="btn-primary px-5 py-2.5 text-sm"
             >
-              Essayer gratuitement
+              {dict.cta}
             </a>
           </div>
 
           <button
             type="button"
             onClick={() => setIsMenuOpen(true)}
-            aria-label="Ouvrir le menu"
+            aria-label={dict.openMenu}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
-            className="rounded-full p-2 text-slate-700 md:hidden"
+            className="rounded-full p-2 text-slate-700 lg:hidden"
           >
             <Menu className="h-6 w-6" />
           </button>
@@ -110,27 +119,27 @@ export const Navbar = () => {
           id="mobile-menu"
           role="dialog"
           aria-modal="true"
-          aria-label="Menu"
+          aria-label={dict.menuLabel}
           className="fixed inset-0 z-100 flex flex-col items-center justify-center gap-7 bg-white/97 backdrop-blur-xl"
         >
           <button
             type="button"
             onClick={() => setIsMenuOpen(false)}
-            aria-label="Fermer le menu"
+            aria-label={dict.closeMenu}
             className="absolute right-6 top-6 rounded-full p-2 text-slate-600"
             autoFocus
           >
             <X className="h-7 w-7" />
           </button>
 
-          {NAV_LINKS.map((link) => (
+          {NAV_ANCHORS.map(({ href, key }) => (
             <a
-              key={link.href}
-              href={link.href}
+              key={href}
+              href={href}
               onClick={() => setIsMenuOpen(false)}
               className="text-2xl font-bold text-slate-900"
             >
-              {link.label}
+              {dict.links[key]}
             </a>
           ))}
           <a
@@ -139,7 +148,7 @@ export const Navbar = () => {
             rel="noopener noreferrer"
             className="text-xl font-semibold text-slate-500"
           >
-            Connexion
+            {dict.login}
           </a>
           <a
             href={SIGNUP_URL}
@@ -147,11 +156,14 @@ export const Navbar = () => {
             rel="noopener noreferrer"
             className="btn-primary mt-2 px-8 py-4 text-lg"
           >
-            Essayer gratuitement
+            {dict.cta}
           </a>
-          <p className="text-sm font-medium text-slate-500">
-            30 jours gratuits, sans carte bancaire.
-          </p>
+          <p className="text-sm font-medium text-slate-500">{dict.mobileNote}</p>
+          <LanguageSwitcher
+            locale={locale}
+            label={dict.languageLabel}
+            variant="inline"
+          />
         </div>
       )}
     </>

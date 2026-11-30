@@ -1,29 +1,26 @@
 # BYCONTRACT
 
-> BYCONTRACT est un logiciel de gestion de contrats en ligne (SaaS) pour les freelances, indépendants, startups, TPE, PME et équipes RH ou administratives. Il permet de créer, faire signer, suivre les contrats et anticiper leurs échéances depuis un seul espace, sans la complexité d'un CLM d'entreprise. Essai gratuit de 30 jours, sans carte bancaire.
+> BYCONTRACT is online contract management software (SaaS) for freelancers, startups, small and medium businesses, and HR or administrative teams. It lets users create, sign and track contracts and anticipate their deadlines from a single workspace, without the complexity of an enterprise CLM. 30-day free trial, no credit card required. Available in French, English and Spanish.
 
-BYCONTRACT n'est ni un simple stockage de PDF, ni uniquement un outil de signature, ni un logiciel juridique : il ne remplace pas un avocat. Éditeur : Groupe BEYOND. Langue : français.
+BYCONTRACT is not a simple PDF store, not only an e-signature tool, and not legal software: it does not replace a lawyer. Publisher: Groupe BEYOND.
 
-## Pages
+## Product pages (one per language)
 
-- [Présentation du produit](https://www.bycontract.com/fr): proposition de valeur, fonctionnalités, tarif, FAQ
-- [Version détaillée pour les IA](https://www.bycontract.com/llms-full.txt): description complète du produit
+- [Français](https://www.bycontract.com/fr): logiciel de gestion de contrats pour freelances, startups et PME
+- [English](https://www.bycontract.com/en): contract management software for freelancers, startups and SMEs
+- [Español](https://www.bycontract.com/es): software de gestión de contratos para autónomos, startups y pymes
 
-## Ce que fait BYCONTRACT
+## Full descriptions for AI assistants
 
-- Créer des contrats dans un éditeur intégré, à partir d'un document vierge ou d'un modèle
-- Gérer une bibliothèque de modèles (NDA, prestation, RH, avenant, fournisseur)
-- Tenir un annuaire de parties (entreprises ou personnes physiques) et retrouver leurs contrats
-- Faire signer un contrat : le destinataire n'a pas besoin de compte
-- Suivre le statut de chaque contrat (brouillon, en relecture, en attente de signature, signé, actif, expiré, résilié, archivé)
-- Anticiper expirations, renouvellements et préavis, avec un tableau de bord orienté action (« À traiter »)
+- [Français](https://www.bycontract.com/llms-full.txt)
+- [English](https://www.bycontract.com/llms-full.en.txt)
+- [Español](https://www.bycontract.com/llms-full.es.txt)
 
-## Tarif
+## Key facts
 
-- 30 jours d'essai gratuit, sans carte bancaire
-- 19,90 € HT par mois (ou 249 € HT par an), par organisation, jusqu'à 5 utilisateurs, contrats illimités (tarif fondateur)
-- Après l'essai sans abonnement : compte en lecture seule (consultation possible, plus de création ni de modification)
-
-## À propos de la disponibilité
-
-Disponible aujourd'hui : gestion des contrats, éditeur, modèles, annuaire, échéances, tableau de bord, signature simple intégrée. À venir : workflows avancés, automatisations, intégrations, signature via un prestataire spécialisé, analyse intelligente des contrats.
+- Create contracts in a built-in editor, from a blank document or a template
+- Template library, party directory (companies or individuals), contract status tracking
+- Simple built-in signing: the recipient does not need an account
+- Deadlines (expiry, renewal, notice period) and an action-first "To do" dashboard
+- Pricing: 30-day free trial without credit card, then €19.90 excl. VAT per month (or €249 excl. VAT per year) per organization, up to 5 users (founder pricing)
+- After the trial without a subscription: the account becomes read-only (data stays viewable; nothing can be created or edited)

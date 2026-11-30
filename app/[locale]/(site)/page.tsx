@@ -1,11 +1,11 @@
-"use client";
-
-import { DemoModal } from "@/components/DemoModal";
 import { Footer } from "@/components/Footer";
+import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
+import { ScrollRestore } from "@/components/ScrollRestore";
 import { TrustStrip } from "@/components/TrustStrip";
-import { MotionConfig } from "motion/react";
-import { useState } from "react";
+import { hasLocale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import { notFound } from "next/navigation";
 import { AudienceSection } from "./audience/AudienceSection";
 import { FinalCta } from "./cta/FinalCta";
 import { DeadlinesSection } from "./deadlines/DeadlinesSection";
@@ -15,27 +15,45 @@ import { PricingSection } from "./pricing/PricingSection";
 import { ShowcaseSection } from "./showcase/ShowcaseSection";
 import { StorySection } from "./story/StorySection";
 
-export default function HomePage() {
-  const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!hasLocale(locale)) notFound();
+
+  const dict = await getDictionary(locale);
+
   return (
-    <MotionConfig reducedMotion="user">
-      <Navbar />
+    <MotionProvider>
+      <ScrollRestore locale={locale} />
+      <Navbar locale={locale} dict={dict.nav} />
       <main>
-        <HeroSection />
-        <TrustStrip />
-        <StorySection />
-        <ShowcaseSection />
-        <DeadlinesSection />
-        <AudienceSection />
-        <PricingSection />
-        <FaqSection />
-        <FinalCta onOpenDemo={() => setIsDemoModalOpen(true)} />
+        <HeroSection
+          dict={dict.hero}
+          trial={dict.trial}
+          image={dict.images.dashboard}
+        />
+        <TrustStrip dict={dict.trust} />
+        <StorySection dict={dict.story} />
+        <ShowcaseSection
+          dict={dict.showcase}
+          inbox={dict.inbox}
+          party={dict.party}
+          images={dict.images}
+        />
+        <DeadlinesSection dict={dict.deadlines} image={dict.images.deadlines} />
+        <AudienceSection dict={dict.audience} />
+        <PricingSection dict={dict.pricing} trial={dict.trial} />
+        <FaqSection dict={dict.faq} />
+        <FinalCta locale={locale} dict={dict.cta} demo={dict.demo} />
       </main>
-      <Footer />
-      <DemoModal
-        isOpen={isDemoModalOpen}
-        onClose={() => setIsDemoModalOpen(false)}
+      <Footer
+        locale={locale}
+        dict={dict.footer}
+        languageLabel={dict.nav.languageLabel}
       />
-    </MotionConfig>
+    </MotionProvider>
   );
 }

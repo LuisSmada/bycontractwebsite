@@ -1,0 +1,49 @@
+# BYCONTRACT: descripción completa
+
+BYCONTRACT es un software de gestión de contratos en línea (SaaS), editado por Groupe BEYOND. Sitio web: https://www.bycontract.com/es
+
+## En una frase
+
+BYCONTRACT permite crear, organizar, firmar y seguir contratos y anticipar sus vencimientos desde un único espacio, sin la complejidad de un CLM (Contract Lifecycle Management) empresarial.
+
+## Problema que resuelve
+
+Muchos profesionales gestionan sus contratos con Word (redacción), PDF (envío), correo electrónico, Drive o carpetas locales (almacenamiento), Excel o la memoria (seguimiento) y un calendario (vencimientos). Pierden la pista de dónde están los contratos, cuál es la versión correcta, quién ha firmado, cuándo se renueva un contrato y si aún están a tiempo de rescindirlo. BYCONTRACT sustituye esta fragmentación por un único espacio.
+
+## Para quién
+
+- Autónomos y freelances: crear un contrato de servicios, enviarlo, hacer que lo firmen y seguir su vencimiento
+- Pymes: centralizar contratos con clientes y proveedores, NDA y suscripciones, sin un jurista dedicado
+- Startups: NDA, colaboradores, alianzas y contrataciones, sin un proyecto de CLM
+- Equipos de RR. HH. y administración: contratos de trabajo, adendas, acuerdos de confidencialidad y fechas clave
+
+## Funciones disponibles hoy
+
+- Gestión de contratos con estados: borrador, en revisión, pendiente de firma, firmado, activo, expirado, rescindido (archivar es un estado de organización)
+- Editor de contratos integrado
+- Biblioteca de plantillas, distinta de los contratos: un contrato creado desde una plantilla pasa a ser independiente de ella
+- Directorio de partes: una parte es una empresa o una persona física, con sus contratos y vencimientos vinculados
+- Vencimientos: expiración, renovación, preaviso, vencimiento personalizado, ordenados por urgencia
+- Panel orientado a la acción: el bloque «Pendiente» muestra lo que requiere atención
+- Firma sencilla integrada: el destinatario consulta y firma sin crear una cuenta
+
+## Lo que BYCONTRACT no es
+
+No es un simple almacén de documentos, no es solo una herramienta de firma electrónica, no es un software reservado a juristas, no sustituye a un abogado y no compite función por función con los CLM empresariales. El producto no declara ningún nivel certificado de firma electrónica.
+
+## Precio y prueba
+
+- Prueba gratuita de 30 días, sin tarjeta de crédito
+- Precio fundador: 19,90 € + IVA al mes (o 249 € + IVA al año) por organización, hasta 5 usuarios, contratos ilimitados
+- Tras la prueba sin suscripción: los datos siguen accesibles en solo lectura; ya no es posible crear ni modificar
+
+## Próximamente
+
+Flujos de trabajo avanzados, automatizaciones, integraciones (CRM, Google Workspace, Microsoft 365), firma electrónica con un proveedor especializado, análisis inteligente de contratos. Estas funciones no están disponibles hoy.
+
+## Preguntas frecuentes
+
+- ¿BYCONTRACT sustituye a un abogado? No, ayuda a crear, organizar y seguir contratos, pero no sustituye el asesoramiento jurídico.
+- ¿El destinatario necesita una cuenta? No.
+- ¿Puedo gestionar contratos con particulares? Sí.
+- ¿Puedo usar mis propias plantillas? Sí.

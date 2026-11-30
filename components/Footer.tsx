@@ -1,41 +1,46 @@
-import Image from "next/image";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import type { Locale } from "@/lib/i18n/config";
+import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { LOGIN_URL, SIGNUP_URL } from "@/lib/links";
+import Image from "next/image";
 
-const COLUMNS = [
-  {
-    title: "Produit",
-    links: [
-      { href: "#comment-ca-marche", label: "Comment ça marche" },
-      { href: "#fonctionnalites", label: "Tableau de bord et contrats" },
-      { href: "#echeances", label: "Échéances et rappels" },
-      { href: "#comment-ca-marche", label: "Signature de contrats" },
-    ],
-  },
-  {
-    title: "Pour qui ?",
-    links: [
-      { href: "#pour-qui", label: "Freelances et indépendants" },
-      { href: "#pour-qui", label: "TPE et PME" },
-      { href: "#pour-qui", label: "Startups" },
-      { href: "#pour-qui", label: "RH et administration" },
-    ],
-  },
-  {
-    title: "Commencer",
-    links: [
-      { href: "#tarifs", label: "Tarifs" },
-      { href: "#faq", label: "Questions fréquentes" },
-      { href: SIGNUP_URL, label: "Essai gratuit 30 jours", external: true },
-      { href: LOGIN_URL, label: "Connexion", external: true },
-    ],
-  },
+interface IFooter {
+  locale: Locale;
+  dict: Dictionary["footer"];
+  languageLabel: string;
+}
+
+type FooterLink = { href: string; external?: boolean };
+
+const COLUMN_LINKS: FooterLink[][] = [
+  [
+    { href: "#comment-ca-marche" },
+    { href: "#fonctionnalites" },
+    { href: "#echeances" },
+    { href: "#comment-ca-marche" },
+  ],
+  [
+    { href: "#pour-qui" },
+    { href: "#pour-qui" },
+    { href: "#pour-qui" },
+    { href: "#pour-qui" },
+  ],
+  [
+    { href: "#tarifs" },
+    { href: "#faq" },
+    { href: SIGNUP_URL, external: true },
+    { href: LOGIN_URL, external: true },
+  ],
 ];
 
-export const Footer = () => (
-  <footer className="border-t border-slate-200 bg-white pt-16 pb-10 text-slate-500">
+export const Footer = ({ locale, dict, languageLabel }: IFooter) => (
+  <footer
+    id="footer"
+    className="border-t border-slate-200 bg-white pt-16 pb-10 text-slate-500"
+  >
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="grid gap-12 md:grid-cols-5">
-        <div className="md:col-span-2">
+      <div className="grid gap-12 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="sm:col-span-3 lg:col-span-2">
           <Image
             src="/svg/BYCONTRACT.svg"
             alt="BYCONTRACT"
@@ -44,46 +49,47 @@ export const Footer = () => (
             height={32}
           />
           <p className="mt-5 max-w-sm text-sm font-medium leading-relaxed text-slate-600">
-            Le logiciel de gestion de contrats pour les indépendants, startups
-            et PME : créez, signez, suivez et anticipez vos échéances, sans la
-            complexité d’un CLM.
+            {dict.tagline}
           </p>
-          <p className="mt-4 text-sm font-bold text-slate-800">
-            30 jours gratuits. Aucune carte bancaire.
-          </p>
+          <p className="mt-4 text-sm font-bold text-slate-800">{dict.trial}</p>
         </div>
 
-        {COLUMNS.map((col) => (
+        {dict.columns.map((col, colIdx) => (
           <nav key={col.title} aria-label={col.title}>
             <h2 className="text-sm font-bold text-slate-900">{col.title}</h2>
             <ul className="mt-4 space-y-3 text-sm font-medium">
-              {col.links.map((l) => (
-                <li key={l.label}>
-                  <a
-                    href={l.href}
-                    {...("external" in l
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                    className="transition-colors hover:text-brand-600"
-                  >
-                    {l.label}
-                  </a>
-                </li>
-              ))}
+              {col.links.map((label, linkIdx) => {
+                const link = COLUMN_LINKS[colIdx][linkIdx];
+                return (
+                  <li key={label}>
+                    <a
+                      href={link.href}
+                      {...(link.external
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                      className="transition-colors hover:text-brand-600"
+                    >
+                      {label}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
         ))}
       </div>
 
-      <div className="mt-14 flex flex-col gap-3 border-t border-slate-200 pt-8 text-xs md:flex-row md:justify-between">
-        <p>
-          &copy; 2026 BYCONTRACT, logiciel de gestion de contrats. Une solution
-          éditée par Groupe BEYOND.
-        </p>
-        <p>
-          BYCONTRACT organise et suit vos contrats ; il ne remplace pas le
-          conseil d’un avocat.
-        </p>
+      <div className="mt-14 flex flex-col gap-6 border-t border-slate-200 pt-8 text-xs lg:flex-row lg:items-center lg:justify-between">
+        <div className="space-y-2">
+          <p>{dict.copyright}</p>
+          <p>{dict.disclaimer}</p>
+        </div>
+        <LanguageSwitcher
+          locale={locale}
+          label={languageLabel}
+          variant="inline"
+          className="justify-start lg:justify-end"
+        />
       </div>
     </div>
   </footer>
