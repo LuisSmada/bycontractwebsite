@@ -55,6 +55,7 @@ const en: Dictionary = {
     },
     login: "Log in",
     cta: "Try it free",
+    demo: "Request a demo",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     menuLabel: "Menu",

@@ -1,6 +1,7 @@
 "use client";
 
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { useDemo } from "@/components/DemoProvider";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { LOGIN_URL, SIGNUP_URL } from "@/lib/links";
@@ -22,6 +23,7 @@ const NAV_ANCHORS = [
 ] as const;
 
 export const Navbar = ({ locale, dict }: INavbar) => {
+  const { openDemo } = useDemo();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -91,14 +93,13 @@ export const Navbar = ({ locale, dict }: INavbar) => {
             >
               {dict.login}
             </a>
-            <a
-              href={SIGNUP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={openDemo}
               className="btn-primary px-5 py-2.5 text-sm"
             >
-              {dict.cta}
-            </a>
+              {dict.demo}
+            </button>
           </div>
 
           <button
@@ -150,11 +151,21 @@ export const Navbar = ({ locale, dict }: INavbar) => {
           >
             {dict.login}
           </a>
+          <button
+            type="button"
+            onClick={() => {
+              setIsMenuOpen(false);
+              openDemo();
+            }}
+            className="btn-primary mt-2 px-8 py-4 text-lg"
+          >
+            {dict.demo}
+          </button>
           <a
             href={SIGNUP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary mt-2 px-8 py-4 text-lg"
+            className="text-base font-bold text-brand-600"
           >
             {dict.cta}
           </a>

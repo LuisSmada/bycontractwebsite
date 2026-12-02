@@ -53,6 +53,7 @@ const fr = {
     },
     login: "Connexion",
     cta: "Essayer gratuitement",
+    demo: "Demander une démo",
     openMenu: "Ouvrir le menu",
     closeMenu: "Fermer le menu",
     menuLabel: "Menu",

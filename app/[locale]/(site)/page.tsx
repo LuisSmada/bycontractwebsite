@@ -1,3 +1,4 @@
+import { DemoProvider } from "@/components/DemoProvider";
 import { Footer } from "@/components/Footer";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
@@ -27,33 +28,38 @@ export default async function HomePage({
 
   return (
     <MotionProvider>
-      <ScrollRestore locale={locale} />
-      <Navbar locale={locale} dict={dict.nav} />
-      <main>
-        <HeroSection
-          dict={dict.hero}
-          trial={dict.trial}
-          image={dict.images.dashboard}
+      <DemoProvider locale={locale} dict={dict.demo}>
+        <ScrollRestore locale={locale} />
+        <Navbar locale={locale} dict={dict.nav} />
+        <main>
+          <HeroSection
+            dict={dict.hero}
+            trial={dict.trial}
+            image={dict.images.dashboard}
+          />
+          <TrustStrip dict={dict.trust} />
+          <StorySection dict={dict.story} />
+          <ShowcaseSection
+            dict={dict.showcase}
+            inbox={dict.inbox}
+            party={dict.party}
+            images={dict.images}
+          />
+          <DeadlinesSection
+            dict={dict.deadlines}
+            image={dict.images.deadlines}
+          />
+          <AudienceSection dict={dict.audience} />
+          <PricingSection dict={dict.pricing} trial={dict.trial} />
+          <FaqSection dict={dict.faq} />
+          <FinalCta dict={dict.cta} />
+        </main>
+        <Footer
+          locale={locale}
+          dict={dict.footer}
+          languageLabel={dict.nav.languageLabel}
         />
-        <TrustStrip dict={dict.trust} />
-        <StorySection dict={dict.story} />
-        <ShowcaseSection
-          dict={dict.showcase}
-          inbox={dict.inbox}
-          party={dict.party}
-          images={dict.images}
-        />
-        <DeadlinesSection dict={dict.deadlines} image={dict.images.deadlines} />
-        <AudienceSection dict={dict.audience} />
-        <PricingSection dict={dict.pricing} trial={dict.trial} />
-        <FaqSection dict={dict.faq} />
-        <FinalCta locale={locale} dict={dict.cta} demo={dict.demo} />
-      </main>
-      <Footer
-        locale={locale}
-        dict={dict.footer}
-        languageLabel={dict.nav.languageLabel}
-      />
+      </DemoProvider>
     </MotionProvider>
   );
 }
