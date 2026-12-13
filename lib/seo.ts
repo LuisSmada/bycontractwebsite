@@ -2,7 +2,7 @@ import { LOCALES, LOCALE_META, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bycontract.com"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://inbycontract.com"
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "BYCONTRACT";
@@ -37,7 +37,12 @@ export const buildJsonLd = (locale: Locale, dict: Dictionary) => {
         "@id": organizationId,
         name: SITE_NAME,
         url: SITE_URL,
-        logo: `${SITE_URL}/icon.png`,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/images/logo-square.png`,
+          width: 512,
+          height: 512,
+        },
         parentOrganization: { "@type": "Organization", name: "Groupe BEYOND" },
       },
       {

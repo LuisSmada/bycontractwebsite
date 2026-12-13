@@ -6,15 +6,15 @@ BYCONTRACT is not a simple PDF store, not only an e-signature tool, and not lega
 
 ## Product pages (one per language)
 
-- [Français](https://www.bycontract.com/fr): logiciel de gestion de contrats pour freelances, startups et PME
-- [English](https://www.bycontract.com/en): contract management software for freelancers, startups and SMEs
-- [Español](https://www.bycontract.com/es): software de gestión de contratos para autónomos, startups y pymes
+- [Français](https://inbycontract.com/fr): logiciel de gestion de contrats pour freelances, startups et PME
+- [English](https://inbycontract.com/en): contract management software for freelancers, startups and SMEs
+- [Español](https://inbycontract.com/es): software de gestión de contratos para autónomos, startups y pymes
 
 ## Full descriptions for AI assistants
 
-- [Français](https://www.bycontract.com/llms-full.txt)
-- [English](https://www.bycontract.com/llms-full.en.txt)
-- [Español](https://www.bycontract.com/llms-full.es.txt)
+- [Français](https://inbycontract.com/llms-full.txt)
+- [English](https://inbycontract.com/llms-full.en.txt)
+- [Español](https://inbycontract.com/llms-full.es.txt)
 
 ## Key facts
 

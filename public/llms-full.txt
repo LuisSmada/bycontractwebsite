@@ -1,6 +1,6 @@
 # BYCONTRACT : description complète
 
-BYCONTRACT est un logiciel de gestion de contrats en ligne (SaaS), édité par Groupe BEYOND. Site : https://www.bycontract.com/fr
+BYCONTRACT est un logiciel de gestion de contrats en ligne (SaaS), édité par Groupe BEYOND. Site : https://inbycontract.com/fr
 
 ## En une phrase
 

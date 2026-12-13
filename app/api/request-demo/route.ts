@@ -1,14 +1,8 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { buildProspectEmail } from "@/lib/demo-email";
+import { buildAdminEmail, buildProspectEmail } from "@/lib/demo-email";
 import { DEFAULT_LOCALE, hasLocale, type Locale } from "@/lib/i18n/config";
 import { z } from "zod";
-
-const LOCALE_LABELS: Record<Locale, string> = {
-  fr: "Français",
-  en: "Anglais",
-  es: "Espagnol",
-};
 
 const demoRequestSchema = z.object({
   name: z.string().trim().min(2).max(100),
@@ -20,15 +14,6 @@ const demoRequestSchema = z.object({
   locale: z.string().optional(),
   website: z.string().optional(), // Champ Honeypot (doit rester vide)
 });
-
-function escapeHtml(str: string): string {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
 
 // 3. Rate Limiter simple en mémoire (adapté à un serveur Node/Railway)
 // Note : Sur Vercel (serverless), utilisez plutôt Upstash Redis (@upstash/ratelimit)
@@ -90,13 +75,6 @@ export async function POST(request: Request) {
     const locale: Locale =
       rawLocale && hasLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
 
-    // Échappement des données avant injection dans le HTML et les en-têtes
-    const safeName = escapeHtml(name);
-    const safeEmail = escapeHtml(email);
-    const safePhone = escapeHtml(phone);
-    // Empêche l'injection d'en-têtes (retours à la ligne dans le sujet)
-    const safeSubjectName = name.replace(/[\r\n]+/g, " ");
-
     const apiKey = process.env.RESEND_API_KEY;
     const from = process.env.RESEND_FROM; // ex. "BYCONTRACT <contact@votre-domaine.com>", domaine vérifié chez Resend
     const notifyTo = process.env.DEMO_NOTIFY_EMAIL || process.env.CONTACT_ALIAS;
@@ -114,24 +92,13 @@ export async function POST(request: Request) {
     const resend = new Resend(apiKey);
 
     // E-mail interne : prévient l'équipe d'une nouvelle demande
+    const adminEmail = buildAdminEmail(locale, name, email, phone);
     const adminMail = {
       from,
       to: [notifyTo],
       replyTo: email, // Permet de faire "Répondre" directement au prospect
-      subject: `Nouvelle demande de démo [${locale.toUpperCase()}] : ${safeSubjectName}`,
-      html: `
-        <div style="font-family: sans-serif; color: #333;">
-          <h2 style="color: #7c3aed;">Nouvelle demande de démo pour BYCONTRACT</h2>
-          <p>Un prospect souhaite échanger avec un agent :</p>
-          <ul style="background: #f8fafc; padding: 20px; border-radius: 8px; list-style: none;">
-            <li style="margin-bottom: 10px;"><strong>Nom :</strong> ${safeName}</li>
-            <li style="margin-bottom: 10px;"><strong>Email :</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></li>
-            <li style="margin-bottom: 10px;"><strong>Téléphone :</strong> ${safePhone}</li>
-            <li><strong>Langue du prospect :</strong> ${LOCALE_LABELS[locale]} (${locale})</li>
-          </ul>
-          <p>Connectez-vous pour le recontacter au plus vite, dans sa langue !</p>
-        </div>
-      `,
+      subject: adminEmail.subject,
+      html: adminEmail.html,
     };
 
     // E-mail de confirmation au prospect, dans sa langue
