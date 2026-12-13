@@ -50,7 +50,7 @@ export const MacWindow: React.FC<MacWindowProps> = ({
         height={1080}
         priority={priority}
         // 1. Force la qualité maximale
-        quality={100}
+        // quality={100}
         // 2. Désactive la compression si c'est une capture d'interface (PNG)
         unoptimized={true}
         // 3. Aide le navigateur à choisir la bonne résolution selon l'écran
