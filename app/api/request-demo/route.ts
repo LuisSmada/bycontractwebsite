@@ -77,7 +77,13 @@ export async function POST(request: Request) {
       rawLocale && hasLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
 
     const apiKey = process.env.RESEND_API_KEY;
-    const from = process.env.RESEND_FROM; // ex. "BYCONTRACT <contact@votre-domaine.com>", domaine vérifié chez Resend
+    const rawFrom = process.env.RESEND_FROM; // ex. "BYCONTRACT <contact@votre-domaine.com>", domaine vérifié chez Resend
+    // Un nom d'expéditeur affiché est mieux perçu par les filtres anti-spam qu'une adresse nue.
+    const from = rawFrom
+      ? rawFrom.includes("<")
+        ? rawFrom
+        : `BYCONTRACT <${rawFrom}>`
+      : undefined;
     const notifyTo = process.env.DEMO_NOTIFY_EMAIL || process.env.CONTACT_ALIAS;
 
     if (!apiKey || !from || !notifyTo) {
