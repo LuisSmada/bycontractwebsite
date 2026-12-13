@@ -2,7 +2,6 @@
 
 import { MacWindow } from "@/components/MacWindow";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
-import { SIGNUP_URL } from "@/lib/links";
 import { Check, Clock } from "lucide-react";
 import { motion, Variants } from "motion/react";
 
@@ -77,14 +76,14 @@ export const HeroSection = ({ dict, trial, image }: IHeroSection) => (
           variants={item}
           className="flex flex-col items-center justify-center gap-4 sm:flex-row"
         >
-          <a
+          {/* <a
             href={SIGNUP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-primary w-full px-8 py-4 text-lg sm:w-auto"
           >
             {trial.label}
-          </a>
+          </a> */}
           <a
             href="#comment-ca-marche"
             className="btn-secondary w-full px-8 py-4 text-lg sm:w-auto"

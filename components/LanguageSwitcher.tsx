@@ -18,6 +18,10 @@ interface LanguageSwitcherProps {
   className?: string;
 }
 
+const setLocaleCookie = (target: Locale) => {
+  document.cookie = `${LOCALE_COOKIE}=${target}; path=/; max-age=31536000; samesite=lax`;
+};
+
 export const LanguageSwitcher = ({
   locale,
   label,
@@ -45,7 +49,7 @@ export const LanguageSwitcher = ({
   }, [isOpen]);
 
   const switchTo = (e: MouseEvent<HTMLAnchorElement>, target: Locale) => {
-    document.cookie = `${LOCALE_COOKIE}=${target}; path=/; max-age=31536000; samesite=lax`;
+    setLocaleCookie(target);
     e.preventDefault();
     setIsOpen(false);
     if (target === locale) return;
@@ -80,10 +84,7 @@ export const LanguageSwitcher = ({
 
   if (variant === "inline") {
     return (
-      <nav
-        aria-label={label}
-        className={`flex flex-wrap gap-2 ${className}`}
-      >
+      <nav aria-label={label} className={`flex flex-wrap gap-2 ${className}`}>
         {links}
       </nav>
     );

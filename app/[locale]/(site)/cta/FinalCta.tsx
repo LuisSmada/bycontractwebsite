@@ -3,7 +3,6 @@
 import { FadeUpWrapper } from "@/components/FadeUpWrapper";
 import { useDemo } from "@/components/DemoProvider";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
-import { SIGNUP_URL } from "@/lib/links";
 
 export const FinalCta = ({ dict }: { dict: Dictionary["cta"] }) => {
   const { openDemo } = useDemo();
@@ -25,14 +24,14 @@ export const FinalCta = ({ dict }: { dict: Dictionary["cta"] }) => {
           {dict.subtitle}
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <a
+          {/* <a
             href={SIGNUP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-primary w-full px-9 py-4 text-lg sm:w-auto"
           >
             {dict.primary}
-          </a>
+          </a> */}
           <button
             type="button"
             onClick={openDemo}

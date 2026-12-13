@@ -85,14 +85,14 @@ export const Navbar = ({ locale, dict }: INavbar) => {
 
           <div className="hidden items-center gap-2 lg:flex">
             <LanguageSwitcher locale={locale} label={dict.languageLabel} />
-            <a
+            {/* <a
               href={LOGIN_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="px-2 text-sm font-semibold text-slate-600 transition-colors hover:text-slate-900"
             >
               {dict.login}
-            </a>
+            </a> */}
             <button
               type="button"
               onClick={openDemo}
@@ -169,7 +169,9 @@ export const Navbar = ({ locale, dict }: INavbar) => {
           >
             {dict.cta}
           </a>
-          <p className="text-sm font-medium text-slate-500">{dict.mobileNote}</p>
+          <p className="text-sm font-medium text-slate-500">
+            {dict.mobileNote}
+          </p>
           <LanguageSwitcher
             locale={locale}
             label={dict.languageLabel}

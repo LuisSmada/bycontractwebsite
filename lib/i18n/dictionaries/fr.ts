@@ -185,7 +185,12 @@ const fr = {
     title: "À traiter",
     count: "4 actions",
     tasks: [
-      { title: "Préavis ACME", detail: "Dans 8 jours", badge: "Urgent", action: "Voir" },
+      {
+        title: "Préavis ACME",
+        detail: "Dans 8 jours",
+        badge: "Urgent",
+        action: "Voir",
+      },
       {
         title: "NDA Vercel",
         detail: "Signature en attente depuis 4 jours",
@@ -229,12 +234,18 @@ const fr = {
     subtitle:
       "Vos contrats arrivent à échéance. BYCONTRACT vous prévient avant qu’il soit trop tard, pas après.",
     types: [
-      { title: "Expiration", text: "Sachez quand un contrat arrive à son terme." },
+      {
+        title: "Expiration",
+        text: "Sachez quand un contrat arrive à son terme.",
+      },
       {
         title: "Renouvellement",
         text: "Ne subissez plus une reconduction que vous n’aviez pas voulue.",
       },
-      { title: "Préavis", text: "Gardez la possibilité de résilier dans les temps." },
+      {
+        title: "Préavis",
+        text: "Gardez la possibilité de résilier dans les temps.",
+      },
       {
         title: "Échéance personnalisée",
         text: "Ajoutez vos propres dates importantes.",
@@ -314,7 +325,8 @@ const fr = {
     billing: "par mois, ou 249 € HT par an",
     founder: "Tarif fondateur pour les premiers utilisateurs.",
     noCard: "Aucune carte bancaire requise.",
-    readOnly: "Après l’essai, vos données restent accessibles en lecture seule.",
+    readOnly:
+      "Après l’essai, vos données restent accessibles en lecture seule.",
     included: [
       "Jusqu’à 5 utilisateurs",
       "Contrats illimités",
@@ -467,8 +479,8 @@ const fr = {
         links: [
           "Tarifs",
           "Questions fréquentes",
-          "Essai gratuit 30 jours",
-          "Connexion",
+          // "Essai gratuit 30 jours",
+          // "Connexion",
         ],
       },
     ],
