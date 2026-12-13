@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 import { buildProspectEmail } from "@/lib/demo-email";
 import { DEFAULT_LOCALE, hasLocale, type Locale } from "@/lib/i18n/config";
 import { z } from "zod";
@@ -94,27 +94,29 @@ export async function POST(request: Request) {
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
     const safePhone = escapeHtml(phone);
-    // Empêche l'injection d'en-têtes SMTP (retours à la ligne dans le sujet)
+    // Empêche l'injection d'en-têtes (retours à la ligne dans le sujet)
     const safeSubjectName = name.replace(/[\r\n]+/g, " ");
 
-    const port = Number(process.env.SMTP_PORT) || 465;
-    const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port,
-      secure: true, // true pour le port 465, false pour les autres ports
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
-      },
-    });
+    const apiKey = process.env.RESEND_API_KEY;
+    const from = process.env.RESEND_FROM; // ex. "BYCONTRACT <contact@votre-domaine.com>", domaine vérifié chez Resend
+    const notifyTo = process.env.DEMO_NOTIFY_EMAIL || process.env.CONTACT_ALIAS;
 
-    const sender =
-      process.env.SMTP_FROM || `"BYCONTRACT" <${process.env.SMTP_USER}>`;
+    if (!apiKey || !from || !notifyTo) {
+      console.error(
+        "Configuration e-mail incomplète : RESEND_API_KEY, RESEND_FROM et DEMO_NOTIFY_EMAIL (ou CONTACT_ALIAS) sont requis.",
+      );
+      return NextResponse.json(
+        { error: "Erreur lors de l'envoi de l'email" },
+        { status: 500 },
+      );
+    }
 
-    // 3. Configuration de l'email à envoyer
-    const adminMailOptions = {
-      from: sender,
-      to: process.env.SMTP_USER, // L'email qui reçoit la demande
+    const resend = new Resend(apiKey);
+
+    // E-mail interne : prévient l'équipe d'une nouvelle demande
+    const adminMail = {
+      from,
+      to: [notifyTo],
       replyTo: email, // Permet de faire "Répondre" directement au prospect
       subject: `Nouvelle demande de démo [${locale.toUpperCase()}] : ${safeSubjectName}`,
       html: `
@@ -132,27 +134,39 @@ export async function POST(request: Request) {
       `,
     };
 
+    // E-mail de confirmation au prospect, dans sa langue
     const prospectEmail = buildProspectEmail(locale, name, phone);
-    const prospectMailOptions = {
-      from: sender,
-      replyTo: process.env.CONTACT_ALIAS,
-      to: email, // L'adresse saisie dans le formulaire
+    const prospectMail = {
+      from,
+      to: [email],
+      replyTo: process.env.CONTACT_ALIAS || undefined,
       subject: prospectEmail.subject,
       html: prospectEmail.html,
     };
 
-    // 4. Envoi de l'email
-    await Promise.all([
-      transporter.sendMail(adminMailOptions),
-      transporter.sendMail(prospectMailOptions),
+    // Resend ne lève pas d'exception : chaque envoi renvoie { data, error }
+    const [adminResult, prospectResult] = await Promise.all([
+      resend.emails.send(adminMail),
+      resend.emails.send(prospectMail),
     ]);
+
+    if (adminResult.error || prospectResult.error) {
+      console.error("Erreur Resend :", {
+        admin: adminResult.error,
+        prospect: prospectResult.error,
+      });
+      return NextResponse.json(
+        { error: "Erreur lors de l'envoi de l'email" },
+        { status: 500 },
+      );
+    }
 
     return NextResponse.json({
       success: true,
       message: "Emails envoyés avec succès",
     });
   } catch (error) {
-    console.error("Erreur Nodemailer :", error);
+    console.error("Erreur d'envoi d'e-mail :", error);
     return NextResponse.json(
       { error: "Erreur lors de l'envoi de l'email" },
       { status: 500 },
