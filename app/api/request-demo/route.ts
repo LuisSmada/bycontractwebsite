@@ -4,16 +4,11 @@ import { buildProspectEmail } from "@/lib/demo-email";
 import { DEFAULT_LOCALE, hasLocale, type Locale } from "@/lib/i18n/config";
 import { z } from "zod";
 
-// <input
-//   type="text"
-//   name="website"
-//   value={website}
-//   onChange={(e) => setWebsite(e.target.value)}
-//   tabIndex={-1}
-//   autoComplete="off"
-//   aria-hidden="true"
-//   className="hidden"
-// />
+const LOCALE_LABELS: Record<Locale, string> = {
+  fr: "Français",
+  en: "Anglais",
+  es: "Espagnol",
+};
 
 const demoRequestSchema = z.object({
   name: z.string().trim().min(2).max(100),
@@ -121,7 +116,7 @@ export async function POST(request: Request) {
       from: sender,
       to: process.env.SMTP_USER, // L'email qui reçoit la demande
       replyTo: email, // Permet de faire "Répondre" directement au prospect
-      subject: `Nouvelle demande de démo : ${safeSubjectName}`,
+      subject: `Nouvelle demande de démo [${locale.toUpperCase()}] : ${safeSubjectName}`,
       html: `
         <div style="font-family: sans-serif; color: #333;">
           <h2 style="color: #7c3aed;">Nouvelle demande de démo pour BYCONTRACT</h2>
@@ -130,14 +125,14 @@ export async function POST(request: Request) {
             <li style="margin-bottom: 10px;"><strong>Nom :</strong> ${safeName}</li>
             <li style="margin-bottom: 10px;"><strong>Email :</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></li>
             <li style="margin-bottom: 10px;"><strong>Téléphone :</strong> ${safePhone}</li>
-            <li><strong>Langue :</strong> ${locale}</li>
+            <li><strong>Langue du prospect :</strong> ${LOCALE_LABELS[locale]} (${locale})</li>
           </ul>
-          <p>Connectez-vous pour le recontacter au plus vite !</p>
+          <p>Connectez-vous pour le recontacter au plus vite, dans sa langue !</p>
         </div>
       `,
     };
 
-    const prospectEmail = buildProspectEmail(locale, safeName, safePhone);
+    const prospectEmail = buildProspectEmail(locale, name, phone);
     const prospectMailOptions = {
       from: sender,
       replyTo: process.env.CONTACT_ALIAS,

@@ -443,6 +443,10 @@ const fr = {
     phoneLabel: "Numéro de téléphone",
     phonePlaceholder: "06 12 34 56 78",
     error: "Une erreur est survenue lors de l’envoi. Veuillez réessayer.",
+    errorInvalid:
+      "Certaines informations semblent invalides. Vérifiez votre nom, votre e-mail et votre numéro de téléphone.",
+    errorRateLimit:
+      "Trop de demandes. Veuillez réessayer dans quelques minutes.",
     submit: "Envoyer la demande",
     privacy: "Vos données sont sécurisées et ne seront jamais partagées.",
     close: "Fermer",

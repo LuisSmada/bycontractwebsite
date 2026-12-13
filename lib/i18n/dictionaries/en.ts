@@ -434,6 +434,9 @@ const en: Dictionary = {
     phoneLabel: "Phone number",
     phonePlaceholder: "+1 555 123 4567",
     error: "Something went wrong while sending. Please try again.",
+    errorInvalid:
+      "Some details look invalid. Please check your name, email and phone number.",
+    errorRateLimit: "Too many requests. Please try again in a few minutes.",
     submit: "Send request",
     privacy: "Your data is secure and will never be shared.",
     close: "Close",

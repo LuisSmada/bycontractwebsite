@@ -437,6 +437,10 @@ const es: Dictionary = {
     phoneLabel: "Número de teléfono",
     phonePlaceholder: "612 34 56 78",
     error: "Se ha producido un error al enviar. Inténtalo de nuevo.",
+    errorInvalid:
+      "Algunos datos parecen no ser válidos. Revisa tu nombre, correo y teléfono.",
+    errorRateLimit:
+      "Demasiadas solicitudes. Inténtalo de nuevo en unos minutos.",
     submit: "Enviar solicitud",
     privacy: "Tus datos están seguros y nunca se compartirán.",
     close: "Cerrar",

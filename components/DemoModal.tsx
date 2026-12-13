@@ -29,9 +29,12 @@ export const DemoModal: React.FC<DemoModalProps> = ({
     email: "",
     phone: "",
   });
+  // Champ piège : invisible pour les humains, rempli par les robots.
+  const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     if (!isOpen) return;
@@ -50,7 +53,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
       const response = await fetch("/api/request-demo", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, locale }),
+        body: JSON.stringify({ ...formData, website, locale }),
       });
 
       if (response.ok) {
@@ -59,12 +62,21 @@ export const DemoModal: React.FC<DemoModalProps> = ({
           onClose();
           setStatus("idle");
           setFormData({ name: "", email: "", phone: "" });
+          setWebsite("");
         }, 4000);
       } else {
+        setErrorMessage(
+          response.status === 429
+            ? dict.errorRateLimit
+            : response.status === 400
+              ? dict.errorInvalid
+              : dict.error,
+        );
         setStatus("error");
       }
     } catch (error) {
       console.log(error);
+      setErrorMessage(dict.error);
       setStatus("error");
     }
   };
@@ -206,12 +218,23 @@ export const DemoModal: React.FC<DemoModalProps> = ({
                       )}
                     </div>
 
+                    <input
+                      type="text"
+                      name="website"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="hidden"
+                    />
+
                     {status === "error" && (
                       <p
                         role="alert"
                         className="text-sm text-red-500 font-medium bg-red-50 p-3 rounded-lg border border-red-100"
                       >
-                        {dict.error}
+                        {errorMessage || dict.error}
                       </p>
                     )}
 
