@@ -1,7 +1,7 @@
 "use client";
 
-import { FadeUpWrapper } from "@/components/FadeUpWrapper";
 import { useDemo } from "@/components/DemoProvider";
+import { FadeUpWrapper } from "@/components/FadeUpWrapper";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 
 export const FinalCta = ({ dict }: { dict: Dictionary["cta"] }) => {

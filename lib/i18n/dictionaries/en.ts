@@ -187,7 +187,12 @@ const en: Dictionary = {
     title: "To do",
     count: "4 actions",
     tasks: [
-      { title: "ACME notice period", detail: "In 8 days", badge: "Urgent", action: "View" },
+      {
+        title: "ACME notice period",
+        detail: "In 8 days",
+        badge: "Urgent",
+        action: "View",
+      },
       {
         title: "Vercel NDA",
         detail: "Signature pending for 4 days",
@@ -305,6 +310,7 @@ const en: Dictionary = {
     ],
   },
   pricing: {
+    demo: "Request a demo",
     eyebrow: "Pricing",
     title: "One price. Thirty days to try it.",
     subtitle:

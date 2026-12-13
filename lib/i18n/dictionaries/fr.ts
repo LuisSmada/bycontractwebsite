@@ -313,6 +313,7 @@ const fr = {
     ],
   },
   pricing: {
+    demo: "Demander une démo",
     eyebrow: "Tarifs",
     title: "Un seul prix. Trente jours pour essayer.",
     subtitle:

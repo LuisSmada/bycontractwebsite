@@ -1,7 +1,6 @@
 "use client";
 
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { useDemo } from "@/components/DemoProvider";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { LOGIN_URL, SIGNUP_URL } from "@/lib/links";
@@ -9,6 +8,7 @@ import { Menu, X } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { useDemo } from "./DemoProvider";
 
 interface INavbar {
   locale: Locale;

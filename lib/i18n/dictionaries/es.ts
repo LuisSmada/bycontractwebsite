@@ -188,7 +188,12 @@ const es: Dictionary = {
     title: "Pendiente",
     count: "4 acciones",
     tasks: [
-      { title: "Preaviso ACME", detail: "En 8 días", badge: "Urgente", action: "Ver" },
+      {
+        title: "Preaviso ACME",
+        detail: "En 8 días",
+        badge: "Urgente",
+        action: "Ver",
+      },
       {
         title: "NDA Vercel",
         detail: "Firma pendiente desde hace 4 días",
@@ -307,6 +312,7 @@ const es: Dictionary = {
     ],
   },
   pricing: {
+    demo: "Solicitar una demo",
     eyebrow: "Precios",
     title: "Un único precio. Treinta días para probarlo.",
     subtitle:
@@ -474,7 +480,12 @@ const es: Dictionary = {
       },
       {
         title: "Empezar",
-        links: ["Precios", "Preguntas frecuentes", "Prueba gratis 30 días", "Iniciar sesión"],
+        links: [
+          "Precios",
+          "Preguntas frecuentes",
+          "Prueba gratis 30 días",
+          "Iniciar sesión",
+        ],
       },
     ],
     copyright:
