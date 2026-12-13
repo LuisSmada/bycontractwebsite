@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { buildAdminEmail, buildProspectEmail } from "@/lib/demo-email";
+import { getEmailLogo } from "@/lib/email-logo";
 import { DEFAULT_LOCALE, hasLocale, type Locale } from "@/lib/i18n/config";
 import { z } from "zod";
 
@@ -90,25 +91,30 @@ export async function POST(request: Request) {
     }
 
     const resend = new Resend(apiKey);
+    const logo = await getEmailLogo();
 
     // E-mail interne : prévient l'équipe d'une nouvelle demande
-    const adminEmail = buildAdminEmail(locale, name, email, phone);
+    const adminEmail = buildAdminEmail(locale, name, email, phone, logo.src);
     const adminMail = {
       from,
       to: [notifyTo],
       replyTo: email, // Permet de faire "Répondre" directement au prospect
       subject: adminEmail.subject,
       html: adminEmail.html,
+      text: adminEmail.text,
+      attachments: logo.attachments,
     };
 
     // E-mail de confirmation au prospect, dans sa langue
-    const prospectEmail = buildProspectEmail(locale, name, phone);
+    const prospectEmail = buildProspectEmail(locale, name, logo.src);
     const prospectMail = {
       from,
       to: [email],
       replyTo: process.env.CONTACT_ALIAS || undefined,
       subject: prospectEmail.subject,
       html: prospectEmail.html,
+      text: prospectEmail.text,
+      attachments: logo.attachments,
     };
 
     // Resend ne lève pas d'exception : chaque envoi renvoie { data, error }

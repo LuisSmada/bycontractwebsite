@@ -17,6 +17,7 @@ export const escapeHtml = (value: string) =>
 
 interface LayoutOptions {
   lang: string;
+  logoSrc: string;
   preheader: string;
   heading: string;
   intro?: string;
@@ -29,6 +30,7 @@ interface LayoutOptions {
 // Le logo est un PNG hébergé sur le site (les clients e-mail n'affichent pas les SVG).
 const renderLayout = ({
   lang,
+  logoSrc,
   preheader,
   heading,
   intro,
@@ -56,7 +58,7 @@ const renderLayout = ({
               <tr>
                 <td align="center" style="padding:36px 40px 8px;">
                   <a href="${SITE_URL}" target="_blank" style="text-decoration:none;">
-                    <img src="${SITE_URL}/images/email-logo.png" width="150" height="66" alt="BYCONTRACT" style="display:block;border:0;outline:none;width:150px;height:auto;">
+                    <img src="${logoSrc}" width="150" height="66" alt="BYCONTRACT" style="display:block;border:0;outline:none;width:150px;height:auto;">
                   </a>
                 </td>
               </tr>
@@ -115,7 +117,7 @@ const COPY: Record<
     tagline: string;
     hello: (name: string) => string;
     received: string;
-    contact: (phone: string) => string;
+    contact: string;
     agendaTitle: string;
     agenda: string[];
     bye: string;
@@ -132,8 +134,8 @@ const COPY: Record<
     hello: (name) => `Bonjour ${name},`,
     received:
       "Nous avons bien reçu votre demande de démonstration et nous vous en remercions.",
-    contact: (phone) =>
-      `Un de nos experts va vous contacter très prochainement au <strong style="color:${INK};">${phone}</strong> pour planifier un échange de 15 à 30 minutes. Ce sera l'occasion de comprendre vos enjeux et de vous montrer comment garder le contrôle sur vos contrats.`,
+    contact:
+      "Un de nos experts va vous contacter très prochainement pour planifier un échange de 15 à 30 minutes. Ce sera l'occasion de comprendre vos enjeux et de vous montrer comment garder le contrôle sur vos contrats.",
     agendaTitle: "Ce que nous aborderons ensemble",
     agenda: [
       "La centralisation de vos relations contractuelles",
@@ -153,8 +155,8 @@ const COPY: Record<
     tagline: "Your contracts, finally under control.",
     hello: (name) => `Hello ${name},`,
     received: "We have received your demo request, and we thank you for it.",
-    contact: (phone) =>
-      `One of our experts will contact you shortly at <strong style="color:${INK};">${phone}</strong> to schedule a 15 to 30-minute call. It's a chance to understand your needs and show you how to stay in control of your contracts.`,
+    contact:
+      "One of our experts will contact you shortly to schedule a 15 to 30-minute call. It's a chance to understand your needs and show you how to stay in control of your contracts.",
     agendaTitle: "What we will cover together",
     agenda: [
       "Centralizing your contractual relationships",
@@ -174,8 +176,8 @@ const COPY: Record<
     tagline: "Tus contratos, por fin bajo control.",
     hello: (name) => `Hola ${name},`,
     received: "Hemos recibido tu solicitud de demostración y te lo agradecemos.",
-    contact: (phone) =>
-      `Uno de nuestros expertos se pondrá en contacto contigo en breve en el <strong style="color:${INK};">${phone}</strong> para planificar una llamada de 15 a 30 minutos. Será la ocasión de entender tus necesidades y mostrarte cómo mantener el control de tus contratos.`,
+    contact:
+      "Uno de nuestros expertos se pondrá en contacto contigo en breve para planificar una llamada de 15 a 30 minutos. Será la ocasión de entender tus necesidades y mostrarte cómo mantener el control de tus contratos.",
     agendaTitle: "Lo que veremos juntos",
     agenda: [
       "La centralización de tus relaciones contractuales",
@@ -195,14 +197,14 @@ const COPY: Record<
 export const buildProspectEmail = (
   locale: Locale,
   name: string,
-  phone: string,
+  logoSrc: string,
 ) => {
   const c = COPY[locale];
 
   const content = `
     <p style="margin:0 0 14px;color:${INK};font-weight:700;">${c.hello(escapeHtml(name))}</p>
     <p style="margin:0 0 14px;">${c.received}</p>
-    <p style="margin:0 0 22px;">${c.contact(escapeHtml(phone))}</p>
+    <p style="margin:0 0 22px;">${c.contact}</p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
       <tr>
         <td bgcolor="#f6f3ff" style="background-color:#f6f3ff;border-left:4px solid ${BRAND};border-radius:0 12px 12px 0;padding:20px 22px;">
@@ -222,10 +224,31 @@ export const buildProspectEmail = (
     </table>
     <p style="margin:24px 0 0;">${c.bye}<br><strong style="color:${INK};">${c.team}</strong></p>`;
 
+  const stripTags = (value: string) => value.replace(/<[^>]+>/g, "");
+  const text = [
+    c.hello(name),
+    "",
+    c.received,
+    "",
+    c.contact,
+    "",
+    `${c.agendaTitle} :`,
+    ...c.agenda.map((item) => `- ${item}`),
+    "",
+    c.bye,
+    c.team,
+    "",
+    `${c.cta} : ${SITE_URL}/${locale}`,
+    "",
+    stripTags(c.footer.replace(/<br>/g, "\n")),
+  ].join("\n");
+
   return {
     subject: c.subject,
+    text,
     html: renderLayout({
       lang: c.lang,
+      logoSrc,
       preheader: c.received,
       heading: c.heading,
       intro: c.tagline,
@@ -248,6 +271,7 @@ export const buildAdminEmail = (
   name: string,
   email: string,
   phone: string,
+  logoSrc: string,
 ) => {
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
@@ -271,8 +295,19 @@ export const buildAdminEmail = (
 
   return {
     subject: `Nouvelle demande de démo [${locale.toUpperCase()}] : ${name.replace(/[\r\n]+/g, " ")}`,
+    text: [
+      "Un prospect souhaite échanger avec un agent.",
+      "",
+      `Nom : ${name}`,
+      `E-mail : ${email}`,
+      `Téléphone : ${phone}`,
+      `Langue : ${LOCALE_LABELS[locale]} (${locale})`,
+      "",
+      "Recontactez-le au plus vite, dans sa langue.",
+    ].join("\n"),
     html: renderLayout({
       lang: "fr",
+      logoSrc,
       preheader: `${name} souhaite une démonstration de BYCONTRACT.`,
       heading: "Nouvelle demande de démo",
       content,
