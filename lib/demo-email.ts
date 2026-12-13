@@ -20,6 +20,7 @@ interface LayoutOptions {
   logoSrc: string;
   preheader: string;
   heading: string;
+  showConfirmationIcon?: boolean;
   intro?: string;
   content: string;
   cta?: { label: string; url: string };
@@ -33,6 +34,7 @@ const renderLayout = ({
   logoSrc,
   preheader,
   heading,
+  showConfirmationIcon = true,
   intro,
   content,
   cta,
@@ -64,12 +66,12 @@ const renderLayout = ({
               </tr>
               <tr>
                 <td align="center" style="padding:20px 40px 0;font-family:${FONT};">
-                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+                  ${showConfirmationIcon ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
                     <tr>
                       <td width="48" height="48" align="center" valign="middle" bgcolor="#f1ebff" style="width:48px;height:48px;border-radius:24px;background-color:#f1ebff;color:${BRAND};font-size:24px;font-weight:700;line-height:48px;font-family:${FONT};">&#10003;</td>
                     </tr>
-                  </table>
-                  <h1 style="margin:18px 0 0;font-size:26px;line-height:1.25;font-weight:800;letter-spacing:-0.5px;color:${INK};font-family:${FONT};">${heading}</h1>
+                  </table>` : ""}
+                  <h1 style="margin:${showConfirmationIcon ? "18px" : "0"} 0 0;font-size:26px;line-height:1.25;font-weight:800;letter-spacing:-0.5px;color:${INK};font-family:${FONT};">${heading}</h1>
                   ${intro ? `<p style="margin:10px 0 0;font-size:15px;line-height:1.5;font-weight:600;color:${BRAND};font-family:${FONT};">${intro}</p>` : ""}
                 </td>
               </tr>
@@ -213,7 +215,6 @@ export const buildProspectEmail = (
             ${c.agenda
               .map(
                 (item) => `<tr>
-              <td valign="top" style="padding:3px 10px 3px 0;color:${BRAND};font-weight:700;font-size:15px;">&#10003;</td>
               <td style="padding:3px 0;font-size:15px;line-height:1.55;color:${MUTED};">${item}</td>
             </tr>`,
               )
@@ -251,6 +252,7 @@ export const buildProspectEmail = (
       logoSrc,
       preheader: c.received,
       heading: c.heading,
+      showConfirmationIcon: false,
       intro: c.tagline,
       content,
       cta: { label: c.cta, url: `${SITE_URL}/${locale}` },
