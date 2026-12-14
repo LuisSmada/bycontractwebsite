@@ -99,7 +99,7 @@ export default async function LocaleLayout({
   if (!hasLocale(locale)) notFound();
 
   const dict = await getDictionary(locale);
-  const gaId = process.env.NEXT_PUBLIC_GA_ID;
+  const gaId = process.env.PUBLIC_GA_ID;
 
   return (
     <html
