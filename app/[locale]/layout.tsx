@@ -13,7 +13,7 @@ import {
   languageAlternates,
   localePath,
 } from "@/lib/seo";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -99,13 +99,15 @@ export default async function LocaleLayout({
   if (!hasLocale(locale)) notFound();
 
   const dict = await getDictionary(locale);
-  const gaId = process.env.GA_ID;
+  // const gaId = process.env.GA_ID;
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
   return (
     <html
       lang={LOCALE_META[locale].hreflang}
       className={`${plusJakartaSans.variable} h-full antialiased scroll-smooth`}
     >
+      {gtmId && <GoogleTagManager gtmId={gtmId} />}
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <script
           type="application/ld+json"
@@ -118,7 +120,7 @@ export default async function LocaleLayout({
         />
         {children}
       </body>
-      {gaId && <GoogleAnalytics gaId={gaId} />}
+      {/* {gaId && <GoogleAnalytics gaId={gaId} />} */}
     </html>
   );
 }
