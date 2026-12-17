@@ -1,17 +1,20 @@
 "use client";
 
 import { useDemo } from "@/components/DemoProvider";
+import { CurrencySwitcher } from "@/components/CurrencySwitcher";
 import { FadeUpWrapper } from "@/components/FadeUpWrapper";
 import { SectionHeader } from "@/components/SectionHeader";
+import type { PriceView } from "@/lib/currency";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { Check } from "lucide-react";
 
 interface IPricingSection {
   dict: Dictionary["pricing"];
   trial: Dictionary["trial"];
+  price: PriceView;
 }
 
-export const PricingSection = ({ dict }: IPricingSection) => {
+export const PricingSection = ({ dict, price }: IPricingSection) => {
   const { openDemo } = useDemo();
 
   return (
@@ -26,7 +29,9 @@ export const PricingSection = ({ dict }: IPricingSection) => {
           subtitle={dict.subtitle}
         />
 
-        <FadeUpWrapper delay={150} className="mx-auto mt-16 max-w-md">
+        <CurrencySwitcher current={price.currency} label={dict.currencyLabel} />
+
+        <FadeUpWrapper delay={150} className="mx-auto mt-10 max-w-md">
           <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_24px_60px_-24px_rgba(15,23,42,0.2)]">
             <div className="bg-brand-500 px-6 py-3 text-center text-sm font-bold text-white">
               {dict.banner}
@@ -42,18 +47,25 @@ export const PricingSection = ({ dict }: IPricingSection) => {
 
               <div className="my-8 text-center">
                 <p className="text-lg font-bold text-slate-400 line-through decoration-2">
-                  {dict.oldPrice}
+                  {price.oldPrice}
                 </p>
                 <p className="flex flex-wrap items-end justify-center text-slate-900">
+                  {price.symbolFirst && (
+                    <span className="mb-1 mr-1 text-2xl font-bold">
+                      {price.symbol}
+                    </span>
+                  )}
                   <span className="text-6xl font-black leading-none tracking-tighter sm:text-7xl">
-                    {dict.price}
+                    {price.number}
                   </span>
                   <span className="mb-1 ml-1 text-xl font-bold">
-                    {dict.priceUnit}
+                    {price.symbolFirst
+                      ? price.unit
+                      : `${price.symbol} ${price.unit}`}
                   </span>
                 </p>
                 <p className="mt-3 text-sm font-semibold text-slate-500">
-                  {dict.billing}
+                  {price.billing}
                 </p>
                 <p className="mt-4 rounded-xl bg-brand-50 px-4 py-3 text-sm font-bold text-brand-800">
                   {dict.founder}

@@ -25,7 +25,7 @@ const fr = {
     subCategory: "Logiciel de gestion de contrats",
     audienceType: "Freelances, indépendants, startups, TPE et PME",
     offerDescription:
-      "Essai gratuit de 30 jours sans carte bancaire, puis 19,90 € HT par mois par organisation.",
+      "Essai gratuit de 30 jours sans carte bancaire, puis {price} par mois par organisation, hors taxes.",
     featureList: [
       "Éditeur de contrats intégré",
       "Bibliothèque de modèles",
@@ -320,10 +320,10 @@ const fr = {
       "Créez votre compte et commencez avec vos vrais contrats, sans carte bancaire.",
     banner: "30 jours gratuits, aucune carte bancaire requise",
     perOrg: "Par organisation",
-    oldPrice: "24,90 €",
-    price: "19,90",
-    priceUnit: "€ HT",
-    billing: "par mois, ou 249 € HT par an",
+    taxVat: "HT",
+    taxOther: "avant taxes",
+    currencyLabel: "Devise",
+    billing: "par mois, ou {yearly} {tax} par an",
     founder: "Tarif fondateur pour les premiers utilisateurs.",
     noCard: "Aucune carte bancaire requise.",
     readOnly:

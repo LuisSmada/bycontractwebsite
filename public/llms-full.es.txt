@@ -35,6 +35,8 @@ No es un simple almacén de documentos, no es solo una herramienta de firma elec
 
 - Prueba gratuita de 30 días, sin tarjeta de crédito
 - Precio fundador: 19,90 € + IVA al mes (o 249 € + IVA al año) por organización, hasta 5 usuarios, contratos ilimitados
+- Moneda según el país (el visitante puede cambiarla en la sección de precios), precio mensual sin impuestos / precio anual sin impuestos: 19,90 € / 249 € EUR (Europa y resto de países, por defecto); 22,90 $ / 279 $ USD (Estados Unidos); 29,90 $ / 359 $ CAD (Canadá); 16,90 £ / 209 £ GBP (Reino Unido); 34,90 $ / 419 $ AUD (Australia)
+- El sitio se abre en el idioma del navegador (francés, inglés o español) y el visitante puede cambiar de idioma en cualquier momento
 - Tras la prueba sin suscripción: los datos siguen accesibles en solo lectura; ya no es posible crear ni modificar
 
 ## Próximamente

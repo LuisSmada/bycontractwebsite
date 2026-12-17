@@ -35,6 +35,8 @@ Pas un simple stockage de documents, pas uniquement un outil de signature élect
 
 - Essai gratuit de 30 jours, sans carte bancaire
 - Tarif fondateur : 19,90 € HT par mois (ou 249 € HT par an), par organisation, jusqu'à 5 utilisateurs, contrats illimités
+- Devise selon le pays (le visiteur peut la changer dans la section tarifs), prix mensuel hors taxes / prix annuel hors taxes : 19,90 € / 249 € EUR (Europe et autres pays, par défaut) ; 22,90 $ / 279 $ USD (États-Unis) ; 29,90 $ / 359 $ CAD (Canada) ; 16,90 £ / 209 £ GBP (Royaume-Uni) ; 34,90 $ / 419 $ AUD (Australie)
+- Le site s'ouvre dans la langue du navigateur (français, anglais ou espagnol) et le visiteur peut changer de langue à tout moment
 - Après l'essai, sans abonnement : les données restent accessibles en lecture seule ; il n'est plus possible de créer ni de modifier
 
 ## À venir

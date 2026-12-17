@@ -27,7 +27,7 @@ const en: Dictionary = {
     subCategory: "Contract management software",
     audienceType: "Freelancers, self-employed professionals, startups and SMEs",
     offerDescription:
-      "30-day free trial with no credit card, then €19.90 excl. VAT per month per organization.",
+      "30-day free trial with no credit card, then {price} per month per organization, before tax.",
     featureList: [
       "Built-in contract editor",
       "Template library",
@@ -317,10 +317,10 @@ const en: Dictionary = {
       "Create your account and start with your real contracts, no credit card required.",
     banner: "30 days free, no credit card required",
     perOrg: "Per organization",
-    oldPrice: "€24.90",
-    price: "19.90",
-    priceUnit: "€ excl. VAT",
-    billing: "per month, or €249 excl. VAT per year",
+    taxVat: "excl. VAT",
+    taxOther: "before tax",
+    currencyLabel: "Currency",
+    billing: "per month, or {yearly} {tax} per year",
     founder: "Founder pricing for early users.",
     noCard: "No credit card required.",
     readOnly: "After the trial, your data stays accessible in read-only mode.",

@@ -4,8 +4,15 @@ import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
 import { ScrollRestore } from "@/components/ScrollRestore";
 import { TrustStrip } from "@/components/TrustStrip";
+import {
+  CURRENCY_HEADER,
+  DEFAULT_CURRENCY,
+  buildPriceView,
+  isCurrency,
+} from "@/lib/currency";
 import { hasLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { AudienceSection } from "./audience/AudienceSection";
 import { FinalCta } from "./cta/FinalCta";
@@ -26,6 +33,11 @@ export default async function HomePage({
 
   const dict = await getDictionary(locale);
 
+  // La devise est choisie par le proxy (cookie, pays, langue du navigateur) ; elle rend la page dynamique.
+  const requestHeaders = await headers();
+  const detected = requestHeaders.get(CURRENCY_HEADER);
+  const currency = isCurrency(detected) ? detected : DEFAULT_CURRENCY;
+  const price = buildPriceView(locale, currency, dict.pricing);
   return (
     <MotionProvider>
       <DemoProvider locale={locale} dict={dict.demo}>
@@ -50,7 +62,7 @@ export default async function HomePage({
             image={dict.images.deadlines}
           />
           <AudienceSection dict={dict.audience} />
-          <PricingSection dict={dict.pricing} trial={dict.trial} />
+          <PricingSection dict={dict.pricing} trial={dict.trial} price={price} />
           <FaqSection dict={dict.faq} />
           <FinalCta dict={dict.cta} />
         </main>

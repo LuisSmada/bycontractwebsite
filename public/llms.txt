@@ -23,4 +23,6 @@ BYCONTRACT is not a simple PDF store, not only an e-signature tool, and not lega
 - Simple built-in signing: the recipient does not need an account
 - Deadlines (expiry, renewal, notice period) and an action-first "To do" dashboard
 - Pricing: 30-day free trial without credit card, then €19.90 excl. VAT per month (or €249 excl. VAT per year) per organization, up to 5 users (founder pricing)
+- Currency by country: the pricing page shows the visitor's currency, which they can change. Monthly price excl. tax: €19.90 EUR (Europe and other countries, default), $22.90 USD (United States), $29.90 CAD (Canada), £16.90 GBP (United Kingdom), $34.90 AUD (Australia). Yearly: €249, $279 USD, $359 CAD, £209, $419 AUD
+- Language: the site opens in the browser's language (French, English or Spanish by default), and visitors can switch language at any time
 - After the trial without a subscription: the account becomes read-only (data stays viewable; nothing can be created or edited)

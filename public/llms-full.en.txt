@@ -35,6 +35,8 @@ Not a simple document store, not only an e-signature tool, not software reserved
 
 - 30-day free trial, no credit card required
 - Founder pricing: €19.90 excl. VAT per month (or €249 excl. VAT per year) per organization, up to 5 users, unlimited contracts
+- Currency by country (the visitor can change it on the pricing page), monthly price excl. tax / yearly price excl. tax: €19.90 / €249 EUR (Europe and other countries, default); $22.90 / $279 USD (United States); $29.90 / $359 CAD (Canada); £16.90 / £209 GBP (United Kingdom); $34.90 / $419 AUD (Australia)
+- The site opens in the browser's language (French, English or Spanish), and visitors can switch language at any time
 - After the trial without a subscription: data stays accessible in read-only mode; creating or editing is no longer possible
 
 ## Coming later

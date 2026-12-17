@@ -16,9 +16,11 @@ export const LOCALE_META: Record<
 export const hasLocale = (value: string): value is Locale =>
   (LOCALES as readonly string[]).includes(value);
 
-// Choisit la meilleure langue à partir de l'en-tête Accept-Language.
-export const matchLocale = (acceptLanguage: string | null): Locale => {
-  if (!acceptLanguage) return DEFAULT_LOCALE;
+// Meilleure langue prise en charge d'après l'en-tête Accept-Language, ou null si aucune ne correspond.
+export const matchSupportedLocale = (
+  acceptLanguage: string | null,
+): Locale | null => {
+  if (!acceptLanguage) return null;
 
   const preferred = acceptLanguage
     .split(",")
@@ -33,5 +35,8 @@ export const matchLocale = (acceptLanguage: string | null): Locale => {
     const base = tag.split("-")[0];
     if (hasLocale(base)) return base;
   }
-  return DEFAULT_LOCALE;
+  return null;
 };
+
+export const matchLocale = (acceptLanguage: string | null): Locale =>
+  matchSupportedLocale(acceptLanguage) ?? DEFAULT_LOCALE;

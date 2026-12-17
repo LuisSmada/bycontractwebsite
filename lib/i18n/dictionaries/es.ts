@@ -28,7 +28,7 @@ const es: Dictionary = {
     subCategory: "Software de gestión de contratos",
     audienceType: "Autónomos, freelances, startups y pymes",
     offerDescription:
-      "Prueba gratuita de 30 días sin tarjeta de crédito, después 19,90 € + IVA al mes por organización.",
+      "Prueba gratuita de 30 días sin tarjeta de crédito, después {price} al mes por organización, antes de impuestos.",
     featureList: [
       "Editor de contratos integrado",
       "Biblioteca de plantillas",
@@ -319,10 +319,10 @@ const es: Dictionary = {
       "Crea tu cuenta y empieza con tus contratos reales, sin tarjeta de crédito.",
     banner: "30 días gratis, sin tarjeta de crédito",
     perOrg: "Por organización",
-    oldPrice: "24,90 €",
-    price: "19,90",
-    priceUnit: "€ + IVA",
-    billing: "al mes, o 249 € + IVA al año",
+    taxVat: "+ IVA",
+    taxOther: "antes de impuestos",
+    currencyLabel: "Moneda",
+    billing: "al mes, o {yearly} {tax} al año",
     founder: "Precio fundador para los primeros usuarios.",
     noCard: "No se requiere tarjeta de crédito.",
     readOnly:

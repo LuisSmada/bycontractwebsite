@@ -1,3 +1,4 @@
+import { CURRENCIES, PRICES, formatPrice } from "@/lib/currency";
 import { LOCALES, LOCALE_META, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 
@@ -6,12 +7,6 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "BYCONTRACT";
-
-export const PRICE = {
-  monthly: "19.90",
-  yearly: "249",
-  currency: "EUR",
-};
 
 export const localePath = (locale: Locale) => `/${locale}`;
 export const pageUrl = (locale: Locale) => `${SITE_URL}${localePath(locale)}`;
@@ -79,21 +74,25 @@ export const buildJsonLd = (locale: Locale, dict: Dictionary) => {
         },
         featureList: dict.jsonld.featureList,
         publisher: { "@id": organizationId },
-        offers: {
+        // Une offre par devise : les moteurs et assistants voient les tarifs de chaque marché.
+        offers: CURRENCIES.map((currency) => ({
           "@type": "Offer",
-          price: PRICE.monthly,
-          priceCurrency: PRICE.currency,
+          price: PRICES[currency].monthly.toFixed(2),
+          priceCurrency: currency,
           priceSpecification: {
             "@type": "UnitPriceSpecification",
-            price: PRICE.monthly,
-            priceCurrency: PRICE.currency,
+            price: PRICES[currency].monthly.toFixed(2),
+            priceCurrency: currency,
             billingDuration: "P1M",
             valueAddedTaxIncluded: false,
           },
           availability: "https://schema.org/InStock",
           url: `${url}#tarifs`,
-          description: dict.jsonld.offerDescription,
-        },
+          description: dict.jsonld.offerDescription.replace(
+            "{price}",
+            formatPrice(locale, currency, PRICES[currency].monthly),
+          ),
+        })),
       },
       {
         "@type": "FAQPage",
