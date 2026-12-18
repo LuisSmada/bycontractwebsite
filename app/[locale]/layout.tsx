@@ -57,13 +57,6 @@ export async function generateMetadata({
     creator: "Groupe BEYOND",
     publisher: "Groupe BEYOND",
     category: "business",
-    icons: {
-      icon: [
-        { url: "/favicon.ico", sizes: "any" },
-        { url: "/icon.png", sizes: "192x192", type: "image/png" },
-      ],
-      apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
-    },
     alternates: {
       canonical: localePath(locale),
       languages: languageAlternates(),
