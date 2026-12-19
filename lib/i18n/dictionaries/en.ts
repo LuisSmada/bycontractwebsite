@@ -39,10 +39,10 @@ const en: Dictionary = {
     ],
   },
   images: {
-    dashboard: "/images/dashboardImage.png",
-    contracts: "/images/contractPageImage.png",
-    editor: "/images/editContractImage.png",
-    deadlines: "/images/echeancesImage.png",
+    dashboard: "/images/dashboardImage.en.webp",
+    contracts: "/images/contractPageImage.en.webp",
+    editor: "/images/editContractImage.en.webp",
+    deadlines: "/images/echeancesImage.en.webp",
   },
   nav: {
     ariaLabel: "Main navigation",
@@ -319,7 +319,6 @@ const en: Dictionary = {
     perOrg: "Per organization",
     taxVat: "excl. VAT",
     taxOther: "before tax",
-    currencyLabel: "Currency",
     billing: "per month, or {yearly} {tax} per year",
     founder: "Founder pricing for early users.",
     noCard: "No credit card required.",
@@ -330,7 +329,7 @@ const en: Dictionary = {
       "Editor and template library",
       "Party directory",
       "Deadlines and reminders",
-      "“To do” dashboard",
+      "Action-first dashboard",
       "Built-in simple signing",
     ],
     securityTitle: "Your contracts are sensitive data",
@@ -409,7 +408,7 @@ const en: Dictionary = {
       "Template library",
       "Party directory",
       "Deadlines and reminders",
-      "“To do” dashboard",
+      "Action-first dashboard",
       "Built-in simple signing",
     ],
     upcomingLabel: "Coming soon",
@@ -483,6 +482,170 @@ const en: Dictionary = {
       "© 2026 BYCONTRACT, contract management software. A product published by Groupe BEYOND.",
     disclaimer:
       "BYCONTRACT organizes and tracks your contracts; it does not replace legal advice.",
+    legalLinks: { notice: "Legal notice", privacy: "Privacy" },
+  },
+  legal: {
+    backHome: "Back to the site",
+    updatedLabel: "Last updated",
+    updated: "December 2026",
+    contactViaForm: "through the “Request a demo” form on the site",
+    contactViaEmail: "at {email}",
+    notice: {
+      metaTitle: "Legal notice",
+      metaDescription:
+        "BYCONTRACT website legal notice: publisher, publication director, hosting provider and intellectual property.",
+      title: "Legal notice",
+      sections: [
+        {
+          title: "Site publisher",
+          paragraphs: [
+            "The website {siteUrl} presents the BYCONTRACT software. It is published by Groupe BEYOND, based in {city}, France.",
+            "Legal form, share capital and registration number: the business is currently being legally structured. This information will be published as soon as it is assigned.",
+          ],
+        },
+        {
+          title: "Publication director",
+          paragraphs: ["{publisher}."],
+        },
+        {
+          title: "Hosting provider",
+          paragraphs: [
+            "The site is hosted by {host}, {hostAddress}.",
+            "Hosting provider website: {hostUrl}.",
+          ],
+        },
+        {
+          title: "Contact",
+          paragraphs: ["For any question, contact us {contact}."],
+        },
+        {
+          title: "Intellectual property",
+          paragraphs: [
+            "The BYCONTRACT brand, its logo, the texts, visuals and interface mock-ups shown on this site are protected. Any full or partial reproduction or reuse without prior written permission is prohibited.",
+          ],
+        },
+        {
+          title: "Liability",
+          paragraphs: [
+            "The information on this site is provided for guidance and may change. BYCONTRACT organizes and tracks your contracts; it does not replace legal advice.",
+            "Links to third-party sites are provided for convenience. Groupe BEYOND is not responsible for their content.",
+          ],
+        },
+        {
+          title: "Governing law",
+          paragraphs: [
+            "This site is governed by French law. In the event of a dispute, French courts have jurisdiction, subject to mandatory consumer protection rules.",
+          ],
+        },
+      ],
+    },
+    privacy: {
+      metaTitle: "Privacy policy",
+      metaDescription:
+        "How BYCONTRACT handles personal data collected on its marketing website: demo requests, audience measurement, cookies and your rights.",
+      title: "Privacy policy",
+      sections: [
+        {
+          title: "Scope",
+          paragraphs: [
+            "This policy covers the marketing website {siteUrl}. Data processed inside the BYCONTRACT application once your account is created is governed by the application’s own terms and privacy policy.",
+          ],
+        },
+        {
+          title: "Data controller",
+          paragraphs: [
+            "Groupe BEYOND, {city}, France. Publication director: {publisher}. Contact: {contact}.",
+          ],
+        },
+        {
+          title: "Data collected and purposes",
+          paragraphs: [
+            "Demo request: the name, email address and phone number you enter in the form. They are used only to contact you to arrange the demo. Legal basis: pre-contractual steps taken at your request.",
+            "Audience measurement: pages viewed, device, browser and approximate country, collected through Google Analytics to understand how the site is used and improve it. Legal basis: your consent where required.",
+            "Language and currency: your browser language, the country inferred from your connection and your browser time zone are used to show the site in the right language and prices in the right currency. This information is not stored on our servers.",
+          ],
+        },
+        {
+          title: "Cookies and local storage",
+          paragraphs: [
+            "NEXT_LOCALE and NEXT_CURRENCY: remember your language and currency for one year. They are not used for tracking.",
+            "Google Analytics cookies: audience measurement, up to 13 months. You can refuse or delete them in your browser settings.",
+          ],
+        },
+        {
+          title: "Recipients and processors",
+          paragraphs: [
+            "Your data is neither sold nor shared for advertising. It may be processed by our technical providers: Hostinger (site hosting), Resend (sending the emails linked to your demo request) and Google (audience measurement).",
+            "Some providers are located outside the European Union. Transfers are then covered by appropriate safeguards, such as the European Commission’s standard contractual clauses.",
+          ],
+        },
+        {
+          title: "Retention",
+          paragraphs: [
+            "Demo requests are kept for up to 3 years after our last exchange with you. Audience measurement data is kept for up to 14 months.",
+          ],
+        },
+        {
+          title: "Your rights",
+          paragraphs: [
+            "You have the right to access, rectify, erase, object to, restrict and port your data. To exercise them, contact us {contact}.",
+            "If you believe your rights are not respected, you can lodge a complaint with the CNIL (cnil.fr), the French data protection authority.",
+          ],
+        },
+      ],
+    },
+  },
+  lifecycle: {
+    ariaLabel:
+      "Example of a contract lifecycle: draft, sent, signed, active, to renew, archived",
+    contractName: "Service agreement",
+    partyName: "ACME Inc.",
+    hint: "Click a step",
+    nextLabel: "Next:",
+    steps: [
+      {
+        label: "Draft",
+        status: "Draft",
+        detail:
+          "Written from your template, with parties and dates already filled in.",
+        next: "Send for signature",
+      },
+      {
+        label: "Sent",
+        status: "Pending",
+        detail:
+          "Sent to ACME Inc. The recipient does not need an account to sign.",
+        next: "Wait for the signature, remind in one click",
+      },
+      {
+        label: "Signed",
+        status: "Signed",
+        detail:
+          "Signed by both parties. The document is locked and timestamped.",
+        next: "The contract becomes active on its start date",
+      },
+      {
+        label: "Active",
+        status: "Active",
+        detail:
+          "In progress. Expiry, renewal and notice period are tracked for you.",
+        next: "Reminder before the notice date",
+      },
+      {
+        label: "To renew",
+        status: "Watch",
+        detail:
+          "Termination notice in 8 days: you decide before a renewal is imposed on you.",
+        next: "Renew, renegotiate or terminate",
+      },
+      {
+        label: "Archived",
+        status: "Ended",
+        detail:
+          "Contract ended. History, versions and the document remain available.",
+        next: "Nothing to do, everything is easy to find",
+      },
+    ],
   },
 };
 

@@ -58,6 +58,7 @@ export function proxy(request: NextRequest) {
   });
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set(CURRENCY_HEADER, currency);
+  requestHeaders.set(CURRENCY_SOURCE_HEADER, source);
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set(CURRENCY_SOURCE_HEADER, `${currency};${source}`);

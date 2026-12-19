@@ -1,4 +1,5 @@
 import { ActionInbox } from "@/components/ActionInbox";
+import { ContractLifecycle } from "@/components/ContractLifecycle";
 import { FadeUpWrapper } from "@/components/FadeUpWrapper";
 import { MacWindow } from "@/components/MacWindow";
 import { StatusBadge, StatusTone } from "@/components/StatusBadge";
@@ -114,6 +115,7 @@ interface IShowcaseSection {
   dict: Dictionary["showcase"];
   inbox: Dictionary["inbox"];
   party: Dictionary["party"];
+  lifecycle: Dictionary["lifecycle"];
   images: Dictionary["images"];
 }
 
@@ -121,6 +123,7 @@ export const ShowcaseSection = ({
   dict,
   inbox,
   party,
+  lifecycle,
   images,
 }: IShowcaseSection) => {
   const [dashboard, contracts, editor, parties] = dict.rows;
@@ -133,13 +136,7 @@ export const ShowcaseSection = ({
         {...contracts}
         tinted
         reverse
-        visual={
-          <MacWindow
-            src={images.contracts}
-            alt={dict.contractsAlt}
-            url="app.bycontract.com/contracts"
-          />
-        }
+        visual={<ContractLifecycle dict={lifecycle} />}
       />
 
       <ShowcaseRow

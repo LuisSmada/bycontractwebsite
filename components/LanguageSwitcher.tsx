@@ -16,6 +16,8 @@ interface LanguageSwitcherProps {
   label: string;
   variant?: "dropdown" | "inline";
   className?: string;
+  // Chemin de la page courante après la langue, ex. "/legal" ; vide pour l'accueil.
+  path?: string;
 }
 
 const setLocaleCookie = (target: Locale) => {
@@ -27,6 +29,7 @@ export const LanguageSwitcher = ({
   label,
   variant = "dropdown",
   className = "justify-center",
+  path = "",
 }: LanguageSwitcherProps) => {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
@@ -53,14 +56,14 @@ export const LanguageSwitcher = ({
     e.preventDefault();
     setIsOpen(false);
     if (target === locale) return;
-    captureScrollAnchor();
-    router.push(`/${target}`, { scroll: false });
+    if (!path) captureScrollAnchor();
+    router.push(`/${target}${path}`, { scroll: !!path });
   };
 
   const links = LOCALES.map((l) => (
     <a
       key={l}
-      href={`/${l}`}
+      href={`/${l}${path}`}
       hrefLang={LOCALE_META[l].hreflang}
       lang={l}
       aria-current={l === locale ? "true" : undefined}

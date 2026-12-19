@@ -1,13 +1,18 @@
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
+import { LEGAL_PATHS } from "@/lib/legal";
 import { LOGIN_URL, SIGNUP_URL } from "@/lib/links";
 import Image from "next/image";
+import Link from "next/link";
 
 interface IFooter {
   locale: Locale;
   dict: Dictionary["footer"];
   languageLabel: string;
+  // Préfixe des ancres, nécessaire hors de la page d'accueil (ex. "/fr").
+  anchorBase?: string;
+  languagePath?: string;
 }
 
 type FooterLink = { href: string; external?: boolean };
@@ -33,7 +38,13 @@ const COLUMN_LINKS: FooterLink[][] = [
   ],
 ];
 
-export const Footer = ({ locale, dict, languageLabel }: IFooter) => (
+export const Footer = ({
+  locale,
+  dict,
+  languageLabel,
+  anchorBase = "",
+  languagePath,
+}: IFooter) => (
   <footer
     id="footer"
     className="border-t border-slate-200 bg-white pt-16 pb-10 text-slate-500"
@@ -60,10 +71,13 @@ export const Footer = ({ locale, dict, languageLabel }: IFooter) => (
             <ul className="mt-4 space-y-3 text-sm font-medium">
               {col.links.map((label, linkIdx) => {
                 const link = COLUMN_LINKS[colIdx][linkIdx];
+                const href = link.external
+                  ? link.href
+                  : `${anchorBase}${link.href}`;
                 return (
                   <li key={label}>
                     <a
-                      href={link.href}
+                      href={href}
                       {...(link.external
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
@@ -83,11 +97,26 @@ export const Footer = ({ locale, dict, languageLabel }: IFooter) => (
         <div className="space-y-2">
           <p>{dict.copyright}</p>
           <p>{dict.disclaimer}</p>
+          <p className="flex flex-wrap gap-x-4 gap-y-1 pt-1 font-semibold">
+            <Link
+              href={`/${locale}/${LEGAL_PATHS.notice}`}
+              className="transition-colors hover:text-brand-600"
+            >
+              {dict.legalLinks.notice}
+            </Link>
+            <Link
+              href={`/${locale}/${LEGAL_PATHS.privacy}`}
+              className="transition-colors hover:text-brand-600"
+            >
+              {dict.legalLinks.privacy}
+            </Link>
+          </p>
         </div>
         <LanguageSwitcher
           locale={locale}
           label={languageLabel}
           variant="inline"
+          path={languagePath}
           className="justify-start lg:justify-end"
         />
       </div>

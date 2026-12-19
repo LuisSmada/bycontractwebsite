@@ -9,7 +9,6 @@ import { getDictionary } from "@/lib/i18n/get-dictionary";
 import {
   SITE_NAME,
   SITE_URL,
-  buildJsonLd,
   languageAlternates,
   localePath,
 } from "@/lib/seo";
@@ -98,7 +97,6 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
 
-  const dict = await getDictionary(locale);
   const gaId = process.env.GA_ID;
 
   return (
@@ -107,15 +105,6 @@ export default async function LocaleLayout({
       className={`${plusJakartaSans.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(buildJsonLd(locale, dict)).replace(
-              /</g,
-              "\\u003c",
-            ),
-          }}
-        />
         {children}
       </body>
       {gaId && <GoogleAnalytics gaId={gaId} />}

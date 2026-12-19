@@ -40,10 +40,10 @@ const es: Dictionary = {
     ],
   },
   images: {
-    dashboard: "/images/dashboardImage.png",
-    contracts: "/images/contractPageImage.png",
-    editor: "/images/editContractImage.png",
-    deadlines: "/images/echeancesImage.png",
+    dashboard: "/images/dashboardImage.es.webp",
+    contracts: "/images/contractPageImage.es.webp",
+    editor: "/images/editContractImage.es.webp",
+    deadlines: "/images/echeancesImage.es.webp",
   },
   nav: {
     ariaLabel: "Navegación principal",
@@ -321,7 +321,6 @@ const es: Dictionary = {
     perOrg: "Por organización",
     taxVat: "+ IVA",
     taxOther: "antes de impuestos",
-    currencyLabel: "Moneda",
     billing: "al mes, o {yearly} {tax} al año",
     founder: "Precio fundador para los primeros usuarios.",
     noCard: "No se requiere tarjeta de crédito.",
@@ -333,7 +332,7 @@ const es: Dictionary = {
       "Editor y biblioteca de plantillas",
       "Directorio de partes",
       "Vencimientos y recordatorios",
-      "Panel «Pendiente»",
+      "Panel orientado a la acción",
       "Firma sencilla integrada",
     ],
     securityTitle: "Tus contratos son datos sensibles",
@@ -412,7 +411,7 @@ const es: Dictionary = {
       "Biblioteca de plantillas",
       "Directorio de partes",
       "Vencimientos y recordatorios",
-      "Panel «Pendiente»",
+      "Panel orientado a la acción",
       "Firma sencilla integrada",
     ],
     upcomingLabel: "Próximamente",
@@ -492,6 +491,170 @@ const es: Dictionary = {
       "© 2026 BYCONTRACT, software de gestión de contratos. Una solución editada por Groupe BEYOND.",
     disclaimer:
       "BYCONTRACT organiza y sigue tus contratos; no sustituye el asesoramiento de un abogado.",
+    legalLinks: { notice: "Aviso legal", privacy: "Privacidad" },
+  },
+  legal: {
+    backHome: "Volver al sitio",
+    updatedLabel: "Última actualización",
+    updated: "diciembre de 2026",
+    contactViaForm: "a través del formulario « Solicitar una demo » del sitio",
+    contactViaEmail: "en {email}",
+    notice: {
+      metaTitle: "Aviso legal",
+      metaDescription:
+        "Aviso legal del sitio BYCONTRACT: editor, director de la publicación, proveedor de alojamiento y propiedad intelectual.",
+      title: "Aviso legal",
+      sections: [
+        {
+          title: "Editor del sitio",
+          paragraphs: [
+            "El sitio {siteUrl} presenta el software BYCONTRACT. Lo edita Groupe BEYOND, con sede en {city}, Francia.",
+            "Forma jurídica, capital social y número de registro: la actividad se encuentra en proceso de estructuración jurídica. Esta información se publicará en cuanto se asigne.",
+          ],
+        },
+        {
+          title: "Director de la publicación",
+          paragraphs: ["{publisher}."],
+        },
+        {
+          title: "Proveedor de alojamiento",
+          paragraphs: [
+            "El sitio está alojado por {host}, {hostAddress}.",
+            "Sitio web del proveedor: {hostUrl}.",
+          ],
+        },
+        {
+          title: "Contacto",
+          paragraphs: ["Para cualquier consulta, escríbenos {contact}."],
+        },
+        {
+          title: "Propiedad intelectual",
+          paragraphs: [
+            "La marca BYCONTRACT, su logotipo, los textos, las imágenes y las maquetas de interfaz de este sitio están protegidos. Queda prohibida cualquier reproducción o reutilización, total o parcial, sin autorización previa por escrito.",
+          ],
+        },
+        {
+          title: "Responsabilidad",
+          paragraphs: [
+            "La información de este sitio se ofrece a título orientativo y puede cambiar. BYCONTRACT organiza y sigue tus contratos; no sustituye el asesoramiento de un abogado.",
+            "Los enlaces a sitios de terceros se ofrecen por comodidad. Groupe BEYOND no se responsabiliza de su contenido.",
+          ],
+        },
+        {
+          title: "Legislación aplicable",
+          paragraphs: [
+            "Este sitio se rige por la legislación francesa. En caso de litigio, serán competentes los tribunales franceses, sin perjuicio de las normas imperativas de protección de los consumidores.",
+          ],
+        },
+      ],
+    },
+    privacy: {
+      metaTitle: "Política de privacidad",
+      metaDescription:
+        "Cómo trata BYCONTRACT los datos personales recogidos en su sitio web: solicitud de demostración, medición de audiencia, cookies y tus derechos.",
+      title: "Política de privacidad",
+      sections: [
+        {
+          title: "Ámbito de aplicación",
+          paragraphs: [
+            "Esta política se aplica al sitio web {siteUrl}. Los datos tratados en la aplicación BYCONTRACT una vez creada tu cuenta se rigen por las condiciones y la política de privacidad propias de la aplicación.",
+          ],
+        },
+        {
+          title: "Responsable del tratamiento",
+          paragraphs: [
+            "Groupe BEYOND, {city}, Francia. Director de la publicación: {publisher}. Contacto: {contact}.",
+          ],
+        },
+        {
+          title: "Datos recogidos y finalidades",
+          paragraphs: [
+            "Solicitud de demostración: el nombre, el correo electrónico y el teléfono que introduces en el formulario. Se utilizan únicamente para contactarte y organizar la demostración. Base jurídica: medidas precontractuales adoptadas a petición tuya.",
+            "Medición de audiencia: páginas vistas, dispositivo, navegador y país aproximado, recogidos mediante Google Analytics para entender el uso del sitio y mejorarlo. Base jurídica: tu consentimiento cuando sea necesario.",
+            "Idioma y moneda: el idioma del navegador, el país deducido de tu conexión y la zona horaria de tu navegador sirven para mostrar el sitio en el idioma adecuado y los precios en la moneda adecuada. Esta información no se conserva en nuestros servidores.",
+          ],
+        },
+        {
+          title: "Cookies y almacenamiento local",
+          paragraphs: [
+            "NEXT_LOCALE y NEXT_CURRENCY: recuerdan tu idioma y tu moneda durante un año. No se usan para el seguimiento.",
+            "Cookies de Google Analytics: medición de audiencia, hasta 13 meses. Puedes rechazarlas o eliminarlas desde los ajustes de tu navegador.",
+          ],
+        },
+        {
+          title: "Destinatarios y encargados del tratamiento",
+          paragraphs: [
+            "Tus datos no se venden ni se ceden. Pueden ser tratados por nuestros proveedores técnicos: Hostinger (alojamiento del sitio), Resend (envío de los correos vinculados a tu solicitud de demostración) y Google (medición de audiencia).",
+            "Algunos proveedores están establecidos fuera de la Unión Europea. Las transferencias se amparan entonces en garantías adecuadas, como las cláusulas contractuales tipo de la Comisión Europea.",
+          ],
+        },
+        {
+          title: "Plazo de conservación",
+          paragraphs: [
+            "Las solicitudes de demostración se conservan como máximo 3 años después del último intercambio contigo. Los datos de medición de audiencia se conservan como máximo 14 meses.",
+          ],
+        },
+        {
+          title: "Tus derechos",
+          paragraphs: [
+            "Tienes derecho de acceso, rectificación, supresión, oposición, limitación y portabilidad de tus datos. Para ejercerlos, escríbenos {contact}.",
+            "Si consideras que no se respetan tus derechos, puedes presentar una reclamación ante la CNIL (cnil.fr), la autoridad francesa de protección de datos.",
+          ],
+        },
+      ],
+    },
+  },
+  lifecycle: {
+    ariaLabel:
+      "Ejemplo del ciclo de vida de un contrato: borrador, enviado, firmado, activo, por renovar, archivado",
+    contractName: "Contrato de servicios",
+    partyName: "ACME S.L.",
+    hint: "Haz clic en una etapa",
+    nextLabel: "A continuación:",
+    steps: [
+      {
+        label: "Borrador",
+        status: "Borrador",
+        detail:
+          "Redactado desde tu plantilla, con las partes y las fechas ya indicadas.",
+        next: "Enviar a firma",
+      },
+      {
+        label: "Enviado",
+        status: "Pendiente",
+        detail:
+          "Enviado a ACME S.L. El destinatario no necesita cuenta para firmar.",
+        next: "Esperar la firma, recordar con un clic",
+      },
+      {
+        label: "Firmado",
+        status: "Firmado",
+        detail:
+          "Firmado por ambas partes. El documento queda bloqueado y con sello de tiempo.",
+        next: "El contrato pasa a estar activo en su fecha de inicio",
+      },
+      {
+        label: "Activo",
+        status: "Activo",
+        detail:
+          "En curso. Vencimiento, renovación y preaviso se vigilan por ti.",
+        next: "Aviso antes de la fecha de preaviso",
+      },
+      {
+        label: "Por renovar",
+        status: "Vigilar",
+        detail:
+          "Preaviso de rescisión en 8 días: decides antes de que te impongan una renovación.",
+        next: "Renovar, renegociar o rescindir",
+      },
+      {
+        label: "Archivado",
+        status: "Finalizado",
+        detail:
+          "Contrato finalizado. El historial, las versiones y el documento siguen disponibles.",
+        next: "Nada que hacer, todo es fácil de encontrar",
+      },
+    ],
   },
 };
 

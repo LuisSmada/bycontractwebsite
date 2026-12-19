@@ -322,7 +322,6 @@ const fr = {
     perOrg: "Par organisation",
     taxVat: "HT",
     taxOther: "avant taxes",
-    currencyLabel: "Devise",
     billing: "par mois, ou {yearly} {tax} par an",
     founder: "Tarif fondateur pour les premiers utilisateurs.",
     noCard: "Aucune carte bancaire requise.",
@@ -334,7 +333,7 @@ const fr = {
       "Éditeur et bibliothèque de modèles",
       "Annuaire des parties",
       "Échéances et rappels",
-      "Tableau de bord À traiter",
+      "Tableau de bord orienté action",
       "Signature simple intégrée",
     ],
     securityTitle: "Vos contrats sont des données sensibles",
@@ -413,7 +412,7 @@ const fr = {
       "Bibliothèque de modèles",
       "Annuaire des parties",
       "Échéances et rappels",
-      "Tableau de bord À traiter",
+      "Tableau de bord orienté action",
       "Signature simple intégrée",
     ],
     upcomingLabel: "À venir",
@@ -493,6 +492,170 @@ const fr = {
       "© 2026 BYCONTRACT, logiciel de gestion de contrats. Une solution éditée par Groupe BEYOND.",
     disclaimer:
       "BYCONTRACT organise et suit vos contrats ; il ne remplace pas le conseil d’un avocat.",
+    legalLinks: { notice: "Mentions légales", privacy: "Confidentialité" },
+  },
+  legal: {
+    backHome: "Retour au site",
+    updatedLabel: "Dernière mise à jour",
+    updated: "décembre 2026",
+    contactViaForm: "via le formulaire « Demander une démo » du site",
+    contactViaEmail: "à l’adresse {email}",
+    notice: {
+      metaTitle: "Mentions légales",
+      metaDescription:
+        "Mentions légales du site BYCONTRACT : éditeur, directeur de la publication, hébergeur et propriété intellectuelle.",
+      title: "Mentions légales",
+      sections: [
+        {
+          title: "Éditeur du site",
+          paragraphs: [
+            "Le site {siteUrl} présente le logiciel BYCONTRACT. Il est édité par Groupe BEYOND, établi à {city}, France.",
+            "Forme juridique, capital social et numéro d’immatriculation : l’activité est en cours de structuration juridique. Ces informations seront publiées dès qu’elles seront attribuées.",
+          ],
+        },
+        {
+          title: "Directeur de la publication",
+          paragraphs: ["{publisher}."],
+        },
+        {
+          title: "Hébergeur",
+          paragraphs: [
+            "Le site est hébergé par {host}, {hostAddress}.",
+            "Site web de l’hébergeur : {hostUrl}.",
+          ],
+        },
+        {
+          title: "Contact",
+          paragraphs: ["Pour toute question, contactez-nous {contact}."],
+        },
+        {
+          title: "Propriété intellectuelle",
+          paragraphs: [
+            "La marque BYCONTRACT, son logo, les textes, les visuels et les maquettes d’interface présentés sur ce site sont protégés. Toute reproduction ou réutilisation, totale ou partielle, sans autorisation écrite préalable est interdite.",
+          ],
+        },
+        {
+          title: "Responsabilité",
+          paragraphs: [
+            "Les informations de ce site sont fournies à titre indicatif et peuvent évoluer. BYCONTRACT organise et suit vos contrats ; il ne remplace pas le conseil d’un avocat.",
+            "Les liens vers des sites tiers sont proposés pour votre commodité. Groupe BEYOND n’est pas responsable de leur contenu.",
+          ],
+        },
+        {
+          title: "Droit applicable",
+          paragraphs: [
+            "Le présent site est soumis au droit français. En cas de litige, les tribunaux français sont compétents, sous réserve des règles impératives applicables aux consommateurs.",
+          ],
+        },
+      ],
+    },
+    privacy: {
+      metaTitle: "Politique de confidentialité",
+      metaDescription:
+        "Comment BYCONTRACT traite les données personnelles collectées sur son site vitrine : demande de démonstration, mesure d’audience, cookies et vos droits.",
+      title: "Politique de confidentialité",
+      sections: [
+        {
+          title: "Champ d’application",
+          paragraphs: [
+            "Cette politique concerne le site vitrine {siteUrl}. Les données traitées dans l’application BYCONTRACT une fois votre compte créé sont régies par les conditions et la politique de confidentialité propres à l’application.",
+          ],
+        },
+        {
+          title: "Responsable du traitement",
+          paragraphs: [
+            "Groupe BEYOND, {city}, France. Directeur de la publication : {publisher}. Contact : {contact}.",
+          ],
+        },
+        {
+          title: "Données collectées et finalités",
+          paragraphs: [
+            "Demande de démonstration : nom, adresse e-mail et numéro de téléphone que vous saisissez dans le formulaire. Elles servent uniquement à vous recontacter pour organiser la démonstration. Base légale : mesures précontractuelles prises à votre demande.",
+            "Mesure d’audience : pages consultées, appareil, navigateur et pays approximatif, collectés via Google Analytics pour comprendre l’usage du site et l’améliorer. Base légale : votre consentement lorsqu’il est requis.",
+            "Langue et devise : la langue du navigateur, le pays déduit de la connexion et le fuseau horaire de votre navigateur servent à afficher le site dans la bonne langue et les prix dans la bonne devise. Ces informations ne sont pas conservées sur nos serveurs.",
+          ],
+        },
+        {
+          title: "Cookies et stockage local",
+          paragraphs: [
+            "NEXT_LOCALE et NEXT_CURRENCY : mémorisent votre langue et votre devise pendant un an. Ils ne servent à aucun suivi.",
+            "Cookies de Google Analytics : mesure d’audience, durée maximale de 13 mois. Vous pouvez les refuser ou les supprimer depuis les réglages de votre navigateur.",
+          ],
+        },
+        {
+          title: "Destinataires et sous-traitants",
+          paragraphs: [
+            "Vos données ne sont ni vendues ni cédées. Elles peuvent être traitées par nos prestataires techniques : Hostinger (hébergement du site), Resend (envoi des e-mails liés à votre demande de démonstration) et Google (mesure d’audience).",
+            "Certains prestataires sont établis hors de l’Union européenne. Les transferts sont alors encadrés par des garanties appropriées, comme les clauses contractuelles types de la Commission européenne.",
+          ],
+        },
+        {
+          title: "Durée de conservation",
+          paragraphs: [
+            "Les demandes de démonstration sont conservées au maximum 3 ans après le dernier échange avec vous. Les données de mesure d’audience sont conservées au maximum 14 mois.",
+          ],
+        },
+        {
+          title: "Vos droits",
+          paragraphs: [
+            "Vous disposez d’un droit d’accès, de rectification, d’effacement, d’opposition, de limitation et de portabilité de vos données. Pour les exercer, contactez-nous {contact}.",
+            "Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (cnil.fr).",
+          ],
+        },
+      ],
+    },
+  },
+  lifecycle: {
+    ariaLabel:
+      "Exemple de cycle de vie d’un contrat : brouillon, envoyé, signé, actif, à renouveler, archivé",
+    contractName: "Contrat de prestation",
+    partyName: "ACME SAS",
+    hint: "Cliquez sur une étape",
+    nextLabel: "Ensuite :",
+    steps: [
+      {
+        label: "Brouillon",
+        status: "Brouillon",
+        detail:
+          "Rédigé depuis votre modèle, avec les parties et les dates déjà renseignées.",
+        next: "Envoyer pour signature",
+      },
+      {
+        label: "Envoyé",
+        status: "En attente",
+        detail:
+          "Envoyé à ACME SAS. Le destinataire n’a pas besoin de compte pour signer.",
+        next: "Attendre la signature, relance en un clic",
+      },
+      {
+        label: "Signé",
+        status: "Signé",
+        detail:
+          "Signé par les deux parties. Le document est verrouillé et horodaté.",
+        next: "Le contrat devient actif à sa date de début",
+      },
+      {
+        label: "Actif",
+        status: "Actif",
+        detail:
+          "En cours d’exécution. Expiration, renouvellement et préavis sont suivis pour vous.",
+        next: "Rappel avant la date de préavis",
+      },
+      {
+        label: "À renouveler",
+        status: "À surveiller",
+        detail:
+          "Préavis de résiliation dans 8 jours : vous décidez avant qu’une reconduction vous soit imposée.",
+        next: "Renouveler, renégocier ou résilier",
+      },
+      {
+        label: "Archivé",
+        status: "Terminé",
+        detail:
+          "Contrat terminé. L’historique, les versions et le document restent consultables.",
+        next: "Rien à faire, tout est retrouvable",
+      },
+    ],
   },
 };
 

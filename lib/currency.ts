@@ -58,26 +58,44 @@ const GEO_HEADERS = [
   "x-geo-country",
 ];
 
-const regionFromAcceptLanguage = (acceptLanguage: string | null) => {
-  if (!acceptLanguage) return null;
-  const tags = acceptLanguage
-    .split(",")
-    .map((part) => {
-      const [tag, q] = part.trim().split(";q=");
-      return { tag, q: q ? Number(q) : 1 };
-    })
-    .filter((p) => p.tag && !Number.isNaN(p.q))
-    .sort((a, b) => b.q - a.q);
-  for (const { tag } of tags) {
-    const region = tag.split("-")[1];
-    if (region && region.length === 2) return region;
+const CANADA_ZONES = new Set(
+  "Toronto Vancouver Edmonton Winnipeg Halifax St_Johns Regina Montreal Moncton Glace_Bay Iqaluit Whitehorse Yellowknife Dawson Dawson_Creek Fort_Nelson Cambridge_Bay Rankin_Inlet Resolute Atikokan Blanc-Sablon Creston Swift_Current Inuvik Goose_Bay Thunder_Bay Nipigon Rainy_River Pangnirtung".split(
+    " ",
+  ),
+);
+
+const US_ZONES = new Set(
+  "New_York Chicago Denver Los_Angeles Phoenix Anchorage Detroit Boise Juneau Sitka Nome Yakutat Adak Menominee Metlakatla Indianapolis Louisville".split(
+    " ",
+  ),
+);
+
+// Devise déduite du fuseau horaire du navigateur : un marché listé, sinon l'euro ; null si le fuseau est inexploitable (UTC, Etc/…).
+export const currencyFromTimeZone = (
+  timeZone: string | null | undefined,
+): Currency | null => {
+  if (!timeZone) return null;
+  const [area, ...rest] = timeZone.split("/");
+  const city = rest[rest.length - 1];
+
+  if (area === "UTC" || area === "GMT" || area === "Etc") return null;
+  if (area === "Australia") return "AUD";
+  if (timeZone === "Europe/London" || timeZone === "Europe/Belfast") return "GBP";
+  if (area === "US" || timeZone === "Pacific/Honolulu") return "USD";
+  if (area === "Canada") return "CAD";
+  if (area === "America") {
+    if (CANADA_ZONES.has(city)) return "CAD";
+    if (US_ZONES.has(city) || rest[0] === "Indiana" || rest[0] === "Kentucky" || rest[0] === "North_Dakota") {
+      return "USD";
+    }
   }
-  return null;
+  return DEFAULT_CURRENCY;
 };
 
-export type CurrencySource = "cookie" | "geo" | "language" | "default";
+export type CurrencySource = "cookie" | "geo" | "default";
 
-// Ordre de priorité : choix de l'utilisateur, pays du visiteur, région de la langue du navigateur, euro.
+// Ordre de priorité : pays donné par l'hébergeur, devise mémorisée (fuseau horaire du navigateur), euro.
+// La langue du navigateur n'est pas un indice de pays fiable : un Français peut avoir un navigateur en anglais américain.
 export const detectCurrency = (input: {
   cookie?: string | null;
   headers: Headers;
@@ -86,19 +104,14 @@ export const detectCurrency = (input: {
   // Les robots voient toujours l'euro, pour que le contenu indexé reste stable.
   if (input.isBot) return { currency: DEFAULT_CURRENCY, source: "default" };
 
-  if (isCurrency(input.cookie)) {
-    return { currency: input.cookie, source: "cookie" };
-  }
-
   for (const name of GEO_HEADERS) {
     const currency = currencyFromCountry(input.headers.get(name));
     if (currency) return { currency, source: "geo" };
   }
 
-  const fromLanguage = currencyFromCountry(
-    regionFromAcceptLanguage(input.headers.get("accept-language")),
-  );
-  if (fromLanguage) return { currency: fromLanguage, source: "language" };
+  if (isCurrency(input.cookie)) {
+    return { currency: input.cookie, source: "cookie" };
+  }
 
   return { currency: DEFAULT_CURRENCY, source: "default" };
 };

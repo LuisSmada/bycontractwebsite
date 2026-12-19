@@ -6,6 +6,7 @@ import { ScrollRestore } from "@/components/ScrollRestore";
 import { TrustStrip } from "@/components/TrustStrip";
 import {
   CURRENCY_HEADER,
+  CURRENCY_SOURCE_HEADER,
   DEFAULT_CURRENCY,
   buildPriceView,
   isCurrency,
@@ -38,6 +39,9 @@ export default async function HomePage({
   const detected = requestHeaders.get(CURRENCY_HEADER);
   const currency = isCurrency(detected) ? detected : DEFAULT_CURRENCY;
   const price = buildPriceView(locale, currency, dict.pricing);
+  // Sans pays donné par l'hébergeur, le fuseau horaire du navigateur précise la devise.
+  const source = requestHeaders.get(CURRENCY_SOURCE_HEADER);
+  const checkTimeZone = source !== "geo";
   return (
     <MotionProvider>
       <DemoProvider locale={locale} dict={dict.demo}>
@@ -55,6 +59,7 @@ export default async function HomePage({
             dict={dict.showcase}
             inbox={dict.inbox}
             party={dict.party}
+            lifecycle={dict.lifecycle}
             images={dict.images}
           />
           <DeadlinesSection
@@ -62,7 +67,12 @@ export default async function HomePage({
             image={dict.images.deadlines}
           />
           <AudienceSection dict={dict.audience} />
-          <PricingSection dict={dict.pricing} trial={dict.trial} price={price} />
+          <PricingSection
+            dict={dict.pricing}
+            trial={dict.trial}
+            price={price}
+            checkTimeZone={checkTimeZone}
+          />
           <FaqSection dict={dict.faq} />
           <FinalCta dict={dict.cta} />
         </main>
